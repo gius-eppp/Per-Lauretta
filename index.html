@@ -397,7 +397,7 @@ function finale(){
     const eh=g.createRadialGradient(ex,ey,er*.9,ex,ey,er*1.6);eh.addColorStop(0,'rgba(110,170,255,.35)');eh.addColorStop(1,'rgba(110,170,255,0)');g.fillStyle=eh;g.beginPath();g.arc(ex,ey,er*1.6,0,7);g.fill();
     const eg=g.createRadialGradient(ex-er*.35,ey-er*.35,er*.1,ex,ey,er);eg.addColorStop(0,'#9fd0ff');eg.addColorStop(.55,'#2d6fd2');eg.addColorStop(1,'#0c2a66');g.fillStyle=eg;g.beginPath();g.arc(ex,ey,er,0,7);g.fill();
     g.fillStyle='rgba(90,180,120,.6)';g.beginPath();g.ellipse(ex-er*.2,ey+er*.1,er*.35,er*.2,.5,0,7);g.fill();
-    g.fillStyle='rgba(0,0,10,.5)';g.beginPath();g.arc(ex+er*.45,ey+er*.2,er*1.02,0,7);g.fill();
+    g.save();g.beginPath();g.arc(ex,ey,er,0,7);g.clip();const sg2=g.createRadialGradient(ex-er*.55,ey-er*.45,er*.55,ex-er*.55,ey-er*.45,er*1.7);sg2.addColorStop(0,'rgba(0,0,12,0)');sg2.addColorStop(.55,'rgba(0,0,12,.15)');sg2.addColorStop(1,'rgba(0,0,12,.75)');g.fillStyle=sg2;g.fillRect(ex-er,ey-er,er*2,er*2);g.restore();
     // la luna sotto di noi: prima orizzonte, poi una sfera che si allontana
     const R=lerp(W*2.2,Math.min(W,H)*.26,eio(fq)),top=lerp(H*.8,H*.94,eio(fq)),mx=W/2,my=top+R;
     const mh=g.createRadialGradient(mx,my,R*.99,mx,my,R*1.05);mh.addColorStop(0,'rgba(255,250,225,.25)');mh.addColorStop(1,'rgba(255,250,225,0)');g.fillStyle=mh;g.beginPath();g.arc(mx,my,R*1.05,0,7);g.fill();
@@ -588,7 +588,7 @@ function startFlight(){
     const surf=H*.8;
     for(const st of stars){g.fillStyle=`rgba(255,255,255,${st.z*.85})`;g.fillRect(st.x*W,st.y*surf,st.z*1.5,st.z*1.5)}
     const ex=W*.78,ey=H*.16,er=Math.min(W,H)*.07,eg=g.createRadialGradient(ex-er*.4,ey-er*.4,er*.1,ex,ey,er);eg.addColorStop(0,'#a8d8ff');eg.addColorStop(.6,'#2c6fd1');eg.addColorStop(1,'#0b2a66');g.fillStyle=eg;g.beginPath();g.arc(ex,ey,er,0,7);g.fill();
-    g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.arc(ex+er*.4,ey+er*.15,er*1.02,0,7);g.fill();
+    g.save();g.beginPath();g.arc(ex,ey,er,0,7);g.clip();const sg2=g.createRadialGradient(ex-er*.55,ey-er*.45,er*.55,ex-er*.55,ey-er*.45,er*1.7);sg2.addColorStop(0,'rgba(0,0,12,0)');sg2.addColorStop(.55,'rgba(0,0,12,.15)');sg2.addColorStop(1,'rgba(0,0,12,.75)');g.fillStyle=sg2;g.fillRect(ex-er,ey-er,er*2,er*2);g.restore();
     const sg=g.createLinearGradient(0,surf,0,H);sg.addColorStop(0,'#cfc9b6');sg.addColorStop(1,'#6b665b');g.fillStyle=sg;g.beginPath();g.moveTo(0,surf+8);
     for(let x=0;x<=W;x+=W/20)g.lineTo(x,surf+Math.sin(x*.02)*5+Math.sin(x*.07)*2);g.lineTo(W,H);g.lineTo(0,H);g.fill();
     for(const cr of craters){const x=cr.x*W,y=surf+16+cr.y*(H-surf-20),r=cr.r*W*(.6+cr.y);g.fillStyle='rgba(70,66,58,.4)';g.beginPath();g.ellipse(x,y,r,r*.32,0,0,7);g.fill()}
