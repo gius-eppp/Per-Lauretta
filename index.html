@@ -259,19 +259,32 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 <style>
 .closewrap{text-align:center;margin:26px 0 4px}
 .closewrap .btn{background:var(--red);color:#fff;font-size:16px;padding:13px 26px;box-shadow:0 10px 26px #e0475b55;animation:rise .8s ease both}
-#fin{position:fixed;inset:0;z-index:80;background:radial-gradient(120% 80% at 50% 0%,#1b2a52,#060b1d 70%);overflow:hidden;opacity:0;transition:opacity .7s}
+#fin{position:fixed;inset:0;z-index:80;background:radial-gradient(120% 80% at 50% 0%,#1b2a52,#060b1d 70%);overflow:hidden;opacity:0;transition:opacity .8s ease}
 #fin.on{opacity:1}
 #fin canvas{position:absolute;inset:0;width:100%;height:100%}
-.fenv{--w:min(280px,68vw);position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*.64);margin:calc(var(--w)*-.32) 0 0 calc(var(--w)*-.5);perspective:900px}
-.fenv>*{position:absolute}
-.fenv .back{inset:0;background:#e6dfcf;border-radius:8px;opacity:0}
-.fenv .front{inset:0;background:#f4f1ea;clip-path:polygon(0 34%,50% 68%,100% 34%,100% 100%,0 100%);border-radius:8px;z-index:3;opacity:0;box-shadow:0 20px 50px #0007}
-.fenv .flap{left:0;right:0;top:0;height:58%;background:#ebe5d6;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transform:rotateX(180deg);z-index:1;opacity:0}
-.fenv .seal{left:50%;top:58%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font:600 22px/1 Lora,Georgia,serif;z-index:5;transform:scale(0);box-shadow:0 3px 10px #0005}
-.fsheet{left:7%;width:86%;top:10%;height:calc(var(--w)*1.05);background:#fff;border-radius:4px;z-index:2;transform-origin:top center;box-shadow:0 14px 40px #0006;padding:14px 16px;overflow:hidden}
-.fsheet b{display:block;font:700 26px/1 Caveat,cursive;color:var(--ink);margin-bottom:10px}
-.fsheet i{display:block;height:6px;border-radius:3px;background:#dfe3ec;margin:9px 0}
-.fplane{position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;opacity:0;pointer-events:none;will-change:transform}
+.stage{--w:min(300px,72vw);position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*.64);margin:calc(var(--w)*-.32) 0 0 calc(var(--w)*-.5)}
+.stage>.ep{position:absolute;inset:0;opacity:0}
+.eback{z-index:1;background:linear-gradient(#ddd4c1,#e8e1d1);border-radius:7px;box-shadow:0 26px 60px #0008}
+.efront{z-index:3;border-radius:7px;background:linear-gradient(170deg,#f7f4ec,#ebe5d7);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.efront::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,#0000001a 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.6%,#0000001a 50%,transparent 50.6%)}
+.flapw{z-index:1;perspective:900px;bottom:auto!important;height:60%}
+.flap{position:absolute;inset:0;transform-origin:50% 0;transform:rotateX(180deg);transform-style:preserve-3d}
+.flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden}
+.flap .out{background:linear-gradient(#efe9dc,#e1d9c6)}
+.flap .in{background:#d6ccb6;transform:rotateX(180deg)}
+.eseal{position:absolute;left:50%;top:60%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f06a7c,#c9354a);color:#fff;display:flex;align-items:center;justify-content:center;font:600 22px/1 Lora,Georgia,serif;z-index:6;transform:scale(0);box-shadow:0 3px 10px #0006}
+.ltr{position:absolute;left:7%;width:86%;height:calc(var(--w)*1.05);top:calc(var(--w)*-.205);z-index:2;perspective:1000px}
+.ltr .pn{position:absolute;left:0;right:0;height:33.34%;transform-style:preserve-3d}
+.ltr .pn i{position:absolute;inset:0;backface-visibility:hidden;background:#fff;padding:10px 14px;overflow:hidden}
+.ltr .pn i.bk{background:#eceef3;transform:rotateX(180deg)}
+.ltr .p1{top:0;transform-origin:50% 100%}.ltr .p1 i:first-child{border-radius:4px 4px 0 0}
+.ltr .p2{top:33.33%}
+.ltr .p3{top:66.66%;transform-origin:50% 0}.ltr .p3 i:first-child{border-radius:0 0 4px 4px}
+.ltr .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;backface-visibility:hidden}
+.ltr b{display:block;font:700 24px/1 Caveat,cursive;color:var(--ink);margin:2px 0 8px}
+.ltr u{display:block;height:5px;border-radius:3px;background:#dfe3ec;margin:8px 0;text-decoration:none}
+.ltr .sh{position:absolute;inset:-6px;box-shadow:0 18px 40px #0006;border-radius:6px;pointer-events:none}
+.fplane{position:absolute;left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;opacity:0;pointer-events:none;will-change:transform}
 .fend{position:absolute;left:0;right:0;bottom:12%;text-align:center;padding:0 20px;opacity:0;transition:opacity 1.4s}
 .fend.show{opacity:1}
 .fend p{color:#fff;margin:0 0 18px;font-size:clamp(40px,10vw,60px);line-height:1;text-shadow:0 2px 20px #000a}
@@ -328,98 +341,106 @@ $('print').addEventListener('click',()=>{document.querySelectorAll('.rev').forEa
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rev').forEach(e=>reduce?e.classList.add('in'):io.observe(e));
 
-/* gran finale: la lettera torna nella busta, diventa un aeroplanino e vola tra le stelle */
+/* gran finale: la lettera si piega, torna nella busta, diventa un aeroplanino e vola tra le stelle */
 $('closeLetter').addEventListener('click',finale);
 function finale(){
+  const lines=n=>'<u></u>'.repeat(n);
   const F=document.createElement('div');F.id='fin';
-  F.innerHTML='<canvas></canvas><div class="fenv" id="fenv"><div class="back"></div><div class="flap"></div><div class="fsheet"><b>Lauretta,</b>'+'<i></i>'.repeat(14)+'</div><div class="front"></div><div class="seal">G</div></div>'+
-  '<svg class="fplane" id="fplane" viewBox="0 0 120 120"><path d="M8 62 L112 18 L70 104 L56 72 Z" fill="#ffffff"/><path d="M8 62 L112 18 L56 72 Z" fill="#e9edf5"/><path d="M56 72 L112 18 L62 88 Z" fill="#c9d1e2"/><path d="M56 72 L70 104 L62 88 Z" fill="#b5bfd4"/></svg>'+
-  '<div class="fend" id="fend"><p class="hand">Buon Natale, Lauretta <span class="heart">❤</span></p><div class="row"><button class="btn" id="finAgain">Rivedi il finale</button><button class="btn ghost" id="finBack">Torna alla lettera</button></div></div>';
-  document.body.appendChild(F);document.body.style.overflow='hidden';requestAnimationFrame(()=>F.classList.add('on'));
-  const c=F.querySelector('canvas'),g=c.getContext('2d'),env=F.querySelector('#fenv'),plane=F.querySelector('#fplane');
-  const sheet=env.querySelector('.fsheet'),front=env.querySelector('.front'),back=env.querySelector('.back'),flap=env.querySelector('.flap'),seal=env.querySelector('.seal');
-  let W,H,D,raf,alive=true;
-  const rs=()=>{D=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0)};rs();addEventListener('resize',rs);
-  const stars=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),z:Math.random()*.8+.2,p:Math.random()*6}));
-  const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,eio=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,eo=t=>1-(1-t)**3;
+  F.innerHTML='<canvas></canvas><div class="stage" id="stage">'+
+   '<div class="ep eback"></div><div class="ep flapw"><div class="flap"><i class="out"></i><i class="in"></i></div></div><div class="ep efront"></div><div class="eseal">G</div>'+
+   '<div class="ltr" id="ltr"><div class="sh"></div>'+
+     '<div class="pn p1"><i><b>Lauretta,</b>'+lines(4)+'</i><i class="bk"></i><span class="shade"></span></div>'+
+     '<div class="pn p2"><i>'+lines(6)+'</i></div>'+
+     '<div class="pn p3"><i>'+lines(5)+'</i><i class="bk"></i><span class="shade"></span></div>'+
+   '</div></div>'+
+   '<svg class="fplane" id="fplane" viewBox="0 0 120 120"><path d="M6 64 L114 16 L58 74 Z" fill="#ffffff"/><path d="M58 74 L114 16 L70 106 Z" fill="#dfe5f0"/><path d="M58 74 L70 106 L62 86 Z" fill="#b9c3d8"/><path d="M6 64 L58 74 L50 80 Z" fill="#c9d1e2"/></svg>'+
+   '<div class="fend" id="fend"><p class="hand">Buon Natale, Lauretta <span class="heart">❤</span></p><div class="row"><button class="btn" id="finAgain">Rivedi il finale</button><button class="btn ghost" id="finBack">Torna alla lettera</button></div></div>';
+  document.body.appendChild(F);document.body.style.overflow='hidden';
+  const $$=q=>F.querySelector(q),c=$$('canvas'),g=c.getContext('2d'),stage=$$('#stage'),ltr=$$('#ltr'),plane=$$('#fplane');
+  const p1=$$('.p1'),p3=$$('.p3'),flap=$$('.flap'),flapw=$$('.flapw'),seal=$$('.eseal'),sh=$$('.sh'),eps=[...F.querySelectorAll('.ep')];
+  let W,H,raf,alive=true;
+  const rs=()=>{const D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0)};rs();addEventListener('resize',rs);
+  const stars=Array.from({length:200},()=>({x:Math.random(),y:Math.random()*.9,z:Math.random()*.8+.2,p:Math.random()*6}));
+  const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,eio=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,eo=t=>1-(1-t)**3,ei=t=>t*t*t;
   const close=()=>{alive=false;cancelAnimationFrame(raf);removeEventListener('resize',rs);F.remove();document.body.style.overflow=''};
-  F.querySelector('#finBack').onclick=close;F.querySelector('#finAgain').onclick=()=>{close();finale()};
-  const A=(el,kf,o)=>el.animate(kf,{fill:'forwards',easing:'cubic-bezier(.45,0,.2,1)',...o}).finished;
+  $$('#finBack').onclick=close;$$('#finAgain').onclick=()=>{close();finale()};
+  const EZ='cubic-bezier(.65,0,.35,1)';
+  const A=(el,kf,o={})=>el.animate(kf,{fill:'forwards',easing:EZ,...o}).finished;
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
-  // stato del volo, letto dal disegno sul canvas
-  let fly=0,flyOn=false,glow=0,glowOn=false,trail=[],T={x:0,y:0},t0=0;
-  const sky=()=>{const ew=env.getBoundingClientRect();return{sx:ew.left+ew.width/2,sy:ew.top+ew.height/2}};
+  // stato del volo: tutto avanza col tempo dentro un solo ciclo di disegno
+  let flyStart=0,flyDur=5600,glowStart=0,glowDur=3400,S={x:0,y:0},T={x:0,y:0},trail=[],sparks=[];
   function draw(now){
     if(!alive)return;
     g.clearRect(0,0,W,H);
-    for(const s of stars){const a=s.z*(.55+.45*Math.sin(now/700+s.p));g.fillStyle=`rgba(255,255,255,${a})`;g.fillRect(s.x*W,s.y*H*.92,s.z*1.6,s.z*1.6)}
-    // la Terra: prima orizzonte, poi un pianeta che si allontana
-    const f=eio(cl(fly));const R=lerp(W*2.6,Math.min(W,H)*.3,f),top=lerp(H*.84,H*.93,f),cx=W/2,cy=top+R;
-    const halo=g.createRadialGradient(cx,cy,R*.98,cx,cy,R*1.08);halo.addColorStop(0,'rgba(120,180,255,.45)');halo.addColorStop(1,'rgba(120,180,255,0)');
-    g.fillStyle=halo;g.beginPath();g.arc(cx,cy,R*1.08,0,7);g.fill();
-    const eg=g.createRadialGradient(cx-R*.3,cy-R*.6,R*.1,cx,cy,R);eg.addColorStop(0,'#3f86e0');eg.addColorStop(.7,'#173f8f');eg.addColorStop(1,'#0a1f52');
+    for(const s of stars){g.globalAlpha=s.z*(.55+.45*Math.sin(now/800+s.p));g.fillStyle='#fff';g.fillRect(s.x*W,s.y*H,s.z*1.6,s.z*1.6)}g.globalAlpha=1;
+    const fq=flyStart?cl((now-flyStart)/flyDur):0,f=eio(fq);
+    // la Terra: prima l'orizzonte, poi un pianeta che si allontana
+    const R=lerp(W*2.4,Math.min(W,H)*.28,f),top=lerp(H*.86,H*.94,f),cx=W/2,cy=top+R;
+    const halo=g.createRadialGradient(cx,cy,R*.985,cx,cy,R*1.07);halo.addColorStop(0,'rgba(120,180,255,.5)');halo.addColorStop(1,'rgba(120,180,255,0)');
+    g.fillStyle=halo;g.beginPath();g.arc(cx,cy,R*1.07,0,7);g.fill();
+    const eg=g.createRadialGradient(cx-R*.3,cy-R*.65,R*.05,cx,cy,R);eg.addColorStop(0,'#4a92ea');eg.addColorStop(.65,'#18428f');eg.addColorStop(1,'#0a1f52');
     g.fillStyle=eg;g.beginPath();g.arc(cx,cy,R,0,7);g.fill();
-    g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();g.fillStyle='rgba(80,160,110,.35)';
-    [[-.35,-.85,.28,.12],[.2,-.9,.22,.1],[.45,-.7,.15,.12],[-.1,-.72,.18,.08]].forEach(k=>{g.beginPath();g.ellipse(cx+k[0]*R,cy+k[1]*R,k[2]*R,k[3]*R,.3,0,7);g.fill()});g.restore();
-    // il volo
-    if(flyOn){
-      const {sx,sy}=sky(),q=cl(fly),e=eio(q);
-      const P0={x:sx,y:sy},P1={x:W*.12,y:H*.22},P2={x:T.x,y:T.y};
-      const bx=(1-e)**2*P0.x+2*(1-e)*e*P1.x+e*e*P2.x,by=(1-e)**2*P0.y+2*(1-e)*e*P1.y+e*e*P2.y;
-      const dx=2*(1-e)*(P1.x-P0.x)+2*e*(P2.x-P1.x),dy=2*(1-e)*(P1.y-P0.y)+2*e*(P2.y-P1.y);
-      const sc=lerp(1,.04,eo(q)),ang=Math.atan2(dy,dx)*180/Math.PI+22;
-      plane.style.transform=`translate(${bx}px,${by}px) rotate(${ang}deg) scale(${sc})`;
-      trail.push({x:bx,y:by,s:sc});if(trail.length>90)trail.shift();
-      g.setLineDash([4,7]);g.lineCap='round';
-      for(let i=1;i<trail.length;i++){g.strokeStyle=`rgba(255,255,255,${i/trail.length*.55})`;g.lineWidth=Math.max(.6,2.2*trail[i].s);g.beginPath();g.moveTo(trail[i-1].x,trail[i-1].y);g.lineTo(trail[i].x,trail[i].y);g.stroke()}
-      g.setLineDash([]);
-    }
-    // il bagliore dove arriva la lettera
-    if(glowOn){
-      const q=glow,M=Math.hypot(W,H);
-      let r,a;
-      if(q<.45){const k=eo(q/.45);r=lerp(4,M*1.05,k);a=lerp(.2,.96,k)}else{const k=eio(cl((q-.45)/.55));r=lerp(M*1.05,26,k);a=lerp(.96,.9,k)}
-      const gg=g.createRadialGradient(T.x,T.y,0,T.x,T.y,r);gg.addColorStop(0,`rgba(255,255,255,${a})`);gg.addColorStop(.25,`rgba(255,250,235,${a*.7})`);gg.addColorStop(1,'rgba(255,245,220,0)');
-      g.fillStyle=gg;g.beginPath();g.arc(T.x,T.y,r,0,7);g.fill();
-      if(q>.8){const tw=.7+.3*Math.sin(now/300),L=lerp(0,44,cl((q-.8)/.2))*tw;g.strokeStyle=`rgba(255,255,255,${.85*tw})`;g.lineWidth=1.5;g.beginPath();g.moveTo(T.x-L,T.y);g.lineTo(T.x+L,T.y);g.moveTo(T.x,T.y-L);g.lineTo(T.x,T.y+L);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(T.x,T.y,4,0,7);g.fill()}
+    g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();g.fillStyle='rgba(90,170,120,.32)';
+    [[-.38,-.86,.3,.12],[.22,-.9,.22,.1],[.5,-.72,.16,.12],[-.08,-.74,.18,.08]].forEach(k=>{g.beginPath();g.ellipse(cx+k[0]*R,cy+k[1]*R,k[2]*R,k[3]*R,.3,0,7);g.fill()});g.restore();
+    // scintille della trasformazione
+    sparks=sparks.filter(p=>p.l>0);for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy*=.96;p.l-=.02;g.globalAlpha=p.l;g.fillStyle='#fff6dc';g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}g.globalAlpha=1;
+    // il volo dell'aeroplanino
+    if(flyStart&&fq<1){
+      const P1={x:W*.14,y:H*.30},e=f;
+      const bx=(1-e)**2*S.x+2*(1-e)*e*P1.x+e*e*T.x,by=(1-e)**2*S.y+2*(1-e)*e*P1.y+e*e*T.y;
+      const dx=2*(1-e)*(P1.x-S.x)+2*e*(T.x-P1.x),dy=2*(1-e)*(P1.y-S.y)+2*e*(T.y-P1.y);
+      const sc=lerp(1,.03,ei(fq)**.6),bank=Math.sin(now/260)*6*(1-fq),ang=Math.atan2(dy,dx)*180/Math.PI+25+bank;
+      plane.style.transform=`translate3d(${bx}px,${by}px,0) rotate(${ang}deg) scale(${sc})`;
+      trail.push({x:bx,y:by,w:Math.max(.6,2.4*sc)});if(trail.length>110)trail.shift();
+    }else if(flyStart&&fq>=1){plane.style.opacity=0;if(!glowStart)glowStart=now}
+    if(trail.length>1){g.lineCap='round';for(let i=1;i<trail.length;i++){const a=i/trail.length;if(i%3==0)continue;g.strokeStyle=`rgba(255,255,255,${a*.6*(glowStart?Math.max(0,1-(now-glowStart)/900):1)})`;g.lineWidth=trail[i].w;g.beginPath();g.moveTo(trail[i-1].x,trail[i-1].y);g.lineTo(trail[i].x,trail[i].y);g.stroke()}}
+    // il bagliore dove arriva la lettera, poi una stella nuova
+    if(glowStart){
+      const q=cl((now-glowStart)/glowDur),M=Math.hypot(W,H);let r,a;
+      if(q<.4){const k=eo(q/.4);r=lerp(3,M*1.1,k);a=lerp(.3,.97,k)}else{const k=eio(cl((q-.4)/.6));r=lerp(M*1.1,30,k);a=lerp(.97,.9,k)}
+      const gg=g.createRadialGradient(T.x,T.y,0,T.x,T.y,r);gg.addColorStop(0,`rgba(255,255,255,${a})`);gg.addColorStop(.2,`rgba(255,252,240,${a*.75})`);gg.addColorStop(1,'rgba(255,245,220,0)');
+      g.fillStyle=gg;g.fillRect(0,0,W,H);
+      if(q>.75){const k=cl((q-.75)/.25),tw=.75+.25*Math.sin(now/320),L=46*k*tw;g.strokeStyle=`rgba(255,255,255,${.9*k})`;g.lineWidth=1.4;g.beginPath();g.moveTo(T.x-L,T.y);g.lineTo(T.x+L,T.y);g.moveTo(T.x,T.y-L*1.2);g.lineTo(T.x,T.y+L*1.2);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(T.x,T.y,3.5+tw,0,7);g.fill()}
+      if(q>=1&&!F.dataset.end){F.dataset.end=1;$$('#fend').classList.add('show')}
     }
     raf=requestAnimationFrame(draw);
   }
   raf=requestAnimationFrame(draw);
-  const tween=(ms,fn)=>new Promise(res=>{const s=performance.now();(function st(n){if(!alive)return res();const q=cl((n-s)/ms);fn(q);q<1?requestAnimationFrame(st):res()})(performance.now())});
   (async()=>{
-    const w=env.getBoundingClientRect().width;
-    T={x:W*.76,y:H*.17};
-    if(reduce){[back,front,flap].forEach(e=>e.style.opacity=0);sheet.style.opacity=0;env.style.opacity=0;glowOn=true;glow=1;F.querySelector('#fend').classList.add('show');return}
-    // 1) la lettera, aperta, al centro
-    sheet.style.transform=`translateY(${-w*.55}px)`;
-    await A(sheet,[{opacity:0,transform:`translateY(${-w*.45}px)`},{opacity:1,transform:`translateY(${-w*.55}px)`}],{duration:800});
-    await wait(300);
-    // 2) si piega in tre
-    await A(sheet,[{transform:`translateY(${-w*.55}px) scaleY(1)`},{transform:`translateY(${-w*.55}px) scaleY(.66)`}],{duration:650});
-    await A(sheet,[{transform:`translateY(${-w*.55}px) scaleY(.66)`},{transform:`translateY(${-w*.55}px) scaleY(.36)`}],{duration:650});
-    // 3) arriva la busta
-    await Promise.all([A(back,[{opacity:0},{opacity:1}],{duration:500}),A(front,[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:600}),A(flap,[{opacity:0},{opacity:1}],{duration:500})]);
-    // 4) la lettera scivola dentro
-    await A(sheet,[{transform:`translateY(${-w*.55}px) scaleY(.36)`},{transform:`translateY(${w*.02}px) scaleY(.36)`}],{duration:1100});
-    // 5) si chiude il lembo e arriva il sigillo
-    flap.style.zIndex=4;
-    await A(flap,[{transform:'rotateX(180deg)'},{transform:'rotateX(0deg)'}],{duration:700});
-    await A(seal,[{transform:'scale(0)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:500,easing:'ease-out'});
+    requestAnimationFrame(()=>F.classList.add('on'));
+    const w=stage.getBoundingClientRect().width;T={x:W*.76,y:H*.16};
+    if(reduce){stage.style.display='none';glowStart=performance.now()-glowDur;return}
     await wait(500);
-    // 6) la busta diventa un aeroplanino
-    const r=env.getBoundingClientRect();plane.style.transform=`translate(${r.left+r.width/2}px,${r.top+r.height/2}px) rotate(22deg) scale(.4)`;
-    A(env,[{transform:'none',opacity:1,filter:'brightness(1)'},{transform:'scale(.55) rotate(-8deg)',opacity:0,filter:'brightness(2.2)'}],{duration:700});
-    await wait(250);
-    await A(plane,[{opacity:0,transform:`translate(${r.left+r.width/2}px,${r.top+r.height/2}px) rotate(22deg) scale(.4)`},{opacity:1,transform:`translate(${r.left+r.width/2}px,${r.top+r.height/2}px) rotate(22deg) scale(1)`}],{duration:650,easing:'cubic-bezier(.2,1.4,.4,1)'});
-    plane.getAnimations().forEach(a=>{a.commitStyles?.();a.cancel()});plane.style.opacity=1;
-    await wait(300);
-    // 7) vola via: esce dall'orbita e va verso le stelle
-    flyOn=true;await tween(5200,q=>fly=q);
-    plane.style.opacity=0;
-    // 8) il bagliore
-    glowOn=true;await tween(3200,q=>glow=q);
-    F.querySelector('#fend').classList.add('show');
+    // 1) la lettera aperta, sospesa al centro
+    await A(ltr,[{opacity:0,transform:'translateY(24px) rotateX(8deg)'},{opacity:1,transform:'translateY(0) rotateX(0)'}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'});
+    await wait(350);
+    // 2) si piega in tre, come un foglio vero: prima la parte di sotto, poi quella di sopra
+    A(sh,[{opacity:1},{opacity:0}],{duration:500});const shd=el=>A(el.querySelector('.shade'),[{opacity:0},{opacity:.18},{opacity:0}],{duration:800});
+    shd(p3);await A(p3,[{transform:'translateZ(0) rotateX(0deg)'},{transform:'translateZ(2px) rotateX(180deg)'}],{duration:800});
+    shd(p1);await A(p1,[{transform:'translateZ(0) rotateX(0deg)'},{transform:'translateZ(4px) rotateX(-180deg)'}],{duration:800});
+    // 3) la lettera piegata sale un po' e arriva la busta da sotto
+    await A(ltr,[{transform:'translateY(0)'},{transform:`translateY(${-w*.5}px)`}],{duration:700});
+    await Promise.all(eps.map(e=>A(e,[{opacity:0,transform:'translateY(60px)'},{opacity:1,transform:'translateY(0)'}],{duration:800,easing:'cubic-bezier(.2,.8,.2,1)'})));
+    // 4) scivola dentro la busta
+    await A(ltr,[{transform:`translateY(${-w*.5}px)`},{transform:`translateY(${-w*.06}px)`}],{duration:1100,easing:'cubic-bezier(.5,0,.25,1)'});
+    // 5) si chiude il lembo: a metà rotazione passa davanti alla lettera
+    const fl=A(flap,[{transform:'rotateX(180deg)'},{transform:'rotateX(0deg)'}],{duration:900});
+    setTimeout(()=>flapw.style.zIndex=5,450);await fl;
+    await A(stage,[{transform:'translateY(0)'},{transform:'translateY(3px)'},{transform:'translateY(0)'}],{duration:220,easing:'ease-out'});
+    await A(seal,[{transform:'scale(0)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out'});
+    await wait(700);
+    // 6) la busta gira su se stessa e dall'altra parte c'è un aeroplanino
+    const r=stage.getBoundingClientRect();S={x:r.left+r.width/2,y:r.top+r.height/2};const P1x=W*.14,P1y=H*.30,R0=Math.atan2(P1y-S.y,P1x-S.x)*180/Math.PI+25;
+    await A(stage,[{transform:'perspective(900px) rotateY(0deg) scale(1)'},{transform:'perspective(900px) rotateY(90deg) scale(.85)'}],{duration:420,easing:'cubic-bezier(.55,0,1,.45)'});
+    stage.style.visibility='hidden';
+    for(let i=0;i<26;i++){const a=Math.random()*7,v=1+Math.random()*3;sparks.push({x:S.x,y:S.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:1+Math.random()*2,l:1})}
+    plane.style.opacity=1;
+    await A(plane,[{transform:`translate3d(${S.x}px,${S.y}px,0) perspective(600px) rotateY(-90deg) rotate(${R0}deg) scale(.95)`},{transform:`translate3d(${S.x}px,${S.y}px,0) perspective(600px) rotateY(0deg) rotate(${R0}deg) scale(1)`}],{duration:480,easing:'cubic-bezier(0,.55,.45,1)'});
+    // piccolo respiro prima di partire
+    await A(plane,[{transform:`translate3d(${S.x}px,${S.y}px,0) rotate(${R0}deg) scale(1)`},{transform:`translate3d(${S.x}px,${S.y+8}px,0) rotate(${R0-6}deg) scale(1)`},{transform:`translate3d(${S.x}px,${S.y}px,0) rotate(${R0}deg) scale(1)`}],{duration:900,easing:'ease-in-out'});
+    plane.style.transform=`translate3d(${S.x}px,${S.y}px,0) rotate(${R0}deg) scale(1)`;plane.getAnimations().forEach(a=>a.cancel());
+    // 7) vola via verso le stelle
+    flyStart=performance.now();
   })();
 }
 /* colonna sonora: Ridere all’apertura, poi Pastello Bianco con un passaggio morbido */
