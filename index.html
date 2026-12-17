@@ -286,7 +286,7 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 .ltr u{display:block;height:5px;border-radius:3px;background:#dfe3ec;margin:8px 0;text-decoration:none}
 .ltr .sh{position:absolute;inset:-6px;box-shadow:0 18px 40px #0006;border-radius:6px;pointer-events:none}
 .fplane{position:absolute;left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;opacity:0;pointer-events:none;will-change:transform}
-.fend{position:absolute;left:0;right:0;bottom:12%;text-align:center;padding:0 20px;opacity:0;transition:opacity 1.4s}
+.fend{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 20px;opacity:0;transition:opacity 1.4s}
 .fend.show{opacity:1}
 .fend p{color:#fff;margin:0 0 18px;font-size:clamp(40px,10vw,60px);line-height:1;text-shadow:0 2px 20px #000a}
 .fend .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -399,7 +399,7 @@ function finale(){
     g.fillStyle='rgba(90,180,120,.6)';g.beginPath();g.ellipse(ex-er*.2,ey+er*.1,er*.35,er*.2,.5,0,7);g.fill();
     g.save();g.beginPath();g.arc(ex,ey,er,0,7);g.clip();const sg2=g.createRadialGradient(ex-er*.55,ey-er*.45,er*.55,ex-er*.55,ey-er*.45,er*1.7);sg2.addColorStop(0,'rgba(0,0,12,0)');sg2.addColorStop(.55,'rgba(0,0,12,.15)');sg2.addColorStop(1,'rgba(0,0,12,.75)');g.fillStyle=sg2;g.fillRect(ex-er,ey-er,er*2,er*2);g.restore();
     // la luna sotto di noi: prima orizzonte, poi una sfera che si allontana
-    const R=lerp(W*2.2,Math.min(W,H)*.26,eio(fq)),top=lerp(H*.8,H*.94,eio(fq)),mx=W/2,my=top+R;
+    const mr1=Math.min(W,H)*.26,R=lerp(W*2.2,mr1,eio(fq)),top=lerp(H*.8,H*.8-mr1,eio(fq)),mx=W/2,my=top+R;
     const mh=g.createRadialGradient(mx,my,R*.99,mx,my,R*1.05);mh.addColorStop(0,'rgba(255,250,225,.25)');mh.addColorStop(1,'rgba(255,250,225,0)');g.fillStyle=mh;g.beginPath();g.arc(mx,my,R*1.05,0,7);g.fill();
     const mg=g.createRadialGradient(mx-R*.25,my-R*.7,R*.05,mx,my,R);mg.addColorStop(0,'#eeeadb');mg.addColorStop(.6,'#bdb7a5');mg.addColorStop(1,'#7f7a6c');g.fillStyle=mg;g.beginPath();g.arc(mx,my,R,0,7);g.fill();
     g.save();g.beginPath();g.arc(mx,my,R,0,7);g.clip();
