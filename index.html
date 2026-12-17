@@ -31,6 +31,21 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:4px}
 </style>
 <div class="sky" aria-hidden="true"></div><canvas id="snow" aria-hidden="true"></canvas>
 
+
+<style>
+#mute{position:fixed;right:16px;bottom:16px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff40;background:#0f1a33cc;color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px);box-shadow:0 6px 18px #0006;transition:opacity .5s}
+#mute svg{width:22px;height:22px}
+#mute .off{display:none}#mute[aria-pressed=true] .on{display:none}#mute[aria-pressed=true] .off{display:block}
+#mute.hide{display:none}
+@media print{#mute{display:none!important}}
+</style>
+<button id="mute" class="hide" aria-label="Togli la musica" aria-pressed="false">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 6 6M22 9l-6 6"/></svg>
+</button>
+<audio id="aRidere" src="audio/ridere.mp3" preload="auto" loop playsinline></audio>
+<audio id="aPastello" src="audio/pastello.mp3" preload="auto" loop playsinline></audio>
+
 <!-- copertina -->
 <style>
 .cover{min-height:100svh;display:grid;place-items:center;padding:24px;text-align:center;position:relative;z-index:1}
@@ -176,7 +191,7 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
       <button class="btn ghost" id="world">Fuori finisce il mondo</button>
     </div>
   </div>
-  <p class="rev chap">Ma la cosa che mi tengo più stretta è come sei fatta dentro. Spesso non ti va di aprirti: preferisci scherzare e raccontare le tue incredibili avventure piuttosto che toccare certi tasti. Non perché non hai niente da dire, ma perché hai paura di dire la cosa sbagliata o di ferire qualcuno. Pensi prima agli altri e solo dopo a te, e non è affatto scontato. E quando qualcosa non va, te lo sistemi da sola, a modo tuo e con i tuoi tempi, senza pesare su nessuno. È una cosa che ammiro tantissimo di te. Però lasciatelo dire: saper fare tutto da sola non vuol dire doverlo fare sempre.</p>
+  <p class="rev chap" data-emo="1">Ma la cosa che mi tengo più stretta è come sei fatta dentro. Spesso non ti va di aprirti: preferisci scherzare e raccontare le tue incredibili avventure piuttosto che toccare certi tasti. Non perché non hai niente da dire, ma perché hai paura di dire la cosa sbagliata o di ferire qualcuno. Pensi prima agli altri e solo dopo a te, e non è affatto scontato. E quando qualcosa non va, te lo sistemi da sola, a modo tuo e con i tuoi tempi, senza pesare su nessuno. È una cosa che ammiro tantissimo di te. Però lasciatelo dire: saper fare tutto da sola non vuol dire doverlo fare sempre.</p>
 
   <p class="rev chap">Forse è proprio per questo che hai un’intelligenza emotiva fuori dal comune. Ti accorgi di come sta una persona prima ancora che apra bocca. E poi hai un dono che non so spiegare: riesci a rendere bello qualsiasi momento. Con te pure tre ore passate a non scegliere un film diventano una delle serate migliori della settimana.</p>
 
@@ -188,9 +203,9 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 
   <!-- momento: luna -->
   <style>
-  .launchcard{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:radial-gradient(80% 60% at 75% 25%,#2a3b6e,#060a1c 70%);display:grid;place-items:center;text-align:center;color:#fff}
-  .launchcard .lm{position:absolute;right:10%;top:12%;width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe9,#e3dcc0 60%,#bdb595);box-shadow:0 0 50px #fff4c855}
-  .launchcard .btn{position:relative;background:#fff;color:var(--night);font-weight:500}
+  .launchcard{position:relative;border-radius:12px;overflow:hidden;background:radial-gradient(90% 70% at 75% 25%,#24356a,#060a1c 70%);aspect-ratio:16/10}
+  .launchcard svg{position:absolute;inset:0;width:100%;height:100%}
+  .launchcard .btn{position:absolute;left:50%;bottom:7%;font-size:15px;padding:10px 18px;transform:translateX(-50%);background:#fff;color:var(--night);font-weight:500;white-space:nowrap;box-shadow:0 6px 18px #0006}
   #fly{position:fixed;inset:0;z-index:50;background:#000}
   #fly canvas{position:absolute;inset:0;width:100%;height:100%}
   #fly .ov{position:absolute;inset:0;display:grid;place-items:start center;padding-top:max(70px,12vh)!important;text-align:center;padding:24px;pointer-events:none}
@@ -211,7 +226,22 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
   <div class="moment rev lockm">
     <p class="lab">destinazione: luna</p>
     <div class="launchcard">
-      <span class="lm"></span>
+      <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs><radialGradient id="lmg" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#fffbe9"/><stop offset=".65" stop-color="#e3dcc0"/><stop offset="1" stop-color="#bdb595"/></radialGradient>
+        <radialGradient id="lglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4c8" stop-opacity=".35"/><stop offset="1" stop-color="#fff4c8" stop-opacity="0"/></radialGradient></defs>
+        <g fill="#fff"><circle cx="30" cy="30" r="1"/><circle cx="80" cy="60" r=".8"/><circle cx="140" cy="22" r="1.1"/><circle cx="190" cy="70" r=".8"/><circle cx="120" cy="100" r=".7"/><circle cx="40" cy="110" r=".9"/><circle cx="300" cy="130" r=".8"/><circle cx="170" cy="120" r=".7"/></g>
+        <circle cx="248" cy="62" r="62" fill="url(#lglow)"/>
+        <circle cx="248" cy="62" r="34" fill="url(#lmg)"/>
+        <circle cx="258" cy="52" r="6" fill="#d6cfb2"/><circle cx="236" cy="74" r="4.5" fill="#d6cfb2"/><circle cx="262" cy="80" r="3" fill="#d6cfb2"/>
+        <path d="M-10 200 Q160 150 330 200 Z" fill="#1d3a7a"/><path d="M-10 200 Q160 158 330 200 Z" fill="#2b5bb0" opacity=".6"/>
+        <g transform="translate(58 92) rotate(28)">
+          <path d="M-4 30 L0 46 L4 30 Z" fill="#ffb347"/>
+          <path d="M-8 18 L-14 30 L-7 28 Z M8 18 L14 30 L7 28 Z" fill="#e0475b"/>
+          <path d="M0 -26 C9 -16 9 4 7 30 H-7 C-9 4 -9 -16 0 -26 Z" fill="#fff"/>
+          <path d="M0 -26 C5 -21 7 -17 7.6 -14 H-7.6 C-7 -17 -5 -21 0 -26 Z" fill="#e0475b"/>
+          <circle cx="0" cy="-4" r="4" fill="#7fb3ff" stroke="#16213f" stroke-width="2"/>
+        </g>
+      </svg>
       <button class="btn" id="launch">Gioca: portami sulla luna</button>
     </div>
   </div>
@@ -263,7 +293,7 @@ size();addEventListener('resize',size);if(!reduce)snow();
 
 /* apertura */
 const cover=$('cover'),letter=$('letter');
-$('openBtn').addEventListener('click',()=>{cover.classList.add('opening');setTimeout(()=>{cover.classList.add('hide');letter.classList.remove('hide');scrollTo(0,0)},reduce?0:700)});
+$('openBtn').addEventListener('click',()=>{music.start();cover.classList.add('opening');setTimeout(()=>{cover.classList.add('hide');letter.classList.remove('hide');scrollTo(0,0)},reduce?0:700)});
 $('again').addEventListener('click',()=>scrollTo({top:0}));
 $('print').addEventListener('click',()=>{document.querySelectorAll('.rev').forEach(e=>e.classList.add('in'));print()});
 
@@ -271,6 +301,44 @@ $('print').addEventListener('click',()=>{document.querySelectorAll('.rev').forEa
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rev').forEach(e=>reduce?e.classList.add('in'):io.observe(e));
 
+/* colonna sonora: Ridere all’apertura, poi Pastello Bianco con un passaggio morbido */
+const music=(()=>{
+  const A=$('aRidere'),B=$('aPastello'),btn=$('mute');
+  let ctx=null,master,gA,gB,lpA,lpB,started=false,second=false,muted=false;
+  const LV=.85;
+  function graph(){
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    try{ctx=new AC();master=ctx.createGain();master.gain.value=1;master.connect(ctx.destination);
+      const mk=el=>{const src=ctx.createMediaElementSource(el),lp=ctx.createBiquadFilter(),g=ctx.createGain();lp.type='lowpass';lp.frequency.value=20000;lp.Q.value=.5;g.gain.value=0;src.connect(lp).connect(g).connect(master);return[g,lp]};
+      [gA,lpA]=mk(A);[gB,lpB]=mk(B);return true}catch(e){ctx=null;return false}
+  }
+  // curve a potenza costante: niente “buco” di volume a metà passaggio
+  const curve=(from,to,n=64,shape='in')=>Float32Array.from({length:n},(_,i)=>{const x=i/(n-1);const k=shape=='in'?Math.sin(x*Math.PI/2):Math.cos(x*Math.PI/2);return shape=='in'?from+(to-from)*k:to+(from-to)*k});
+  function start(){
+    if(started)return;started=true;btn.classList.remove('hide');
+    if(graph()){ctx.resume();const t=ctx.currentTime;gA.gain.setValueCurveAtTime(curve(0,LV,64,'in'),t+.05,3.5)}else{A.volume=LV}
+    A.play().catch(()=>{});
+    B.load();
+  }
+  function toSecond(){
+    if(!started||second)return;second=true;
+    B.currentTime=0;B.play().catch(()=>{});
+    if(!ctx){let v=0;const iv=setInterval(()=>{v=Math.min(1,v+.03);A.volume=Math.max(0,LV*Math.cos(v*Math.PI/2));B.volume=LV*Math.sin(v*Math.PI/2);if(v>=1){clearInterval(iv);A.pause()}},150);return}
+    const t=ctx.currentTime;
+    // 1) Ridere si “allontana”: i suoni acuti si spengono piano piano, poi il volume scende
+    lpA.frequency.cancelScheduledValues(t);lpA.frequency.setValueAtTime(20000,t);lpA.frequency.exponentialRampToValueAtTime(700,t+7);
+    gA.gain.cancelScheduledValues(t);gA.gain.setValueAtTime(gA.gain.value,t);gA.gain.setValueCurveAtTime(curve(LV,0,64,'out'),t+.5,8);
+    // 2) Pastello Bianco entra un attimo dopo, prima ovattato e poi sempre più nitido
+    lpB.frequency.setValueAtTime(900,t);lpB.frequency.exponentialRampToValueAtTime(20000,t+9);
+    gB.gain.setValueAtTime(0,t);gB.gain.setValueCurveAtTime(curve(0,LV,64,'in'),t+2,8);
+    setTimeout(()=>A.pause(),9500);
+  }
+  function setMute(m){muted=m;btn.setAttribute('aria-pressed',m);btn.setAttribute('aria-label',m?'Rimetti la musica':'Togli la musica');
+    if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(m?0:1,t+.4)}else{A.muted=B.muted=m}}
+  btn.addEventListener('click',()=>{if(ctx&&ctx.state!='running')ctx.resume();setMute(!muted)});
+  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else ctx.resume()});
+  return{start,toSecond};
+})();
 /* capitoli: sfocati, si svelano a macchina da scrivere */
 const chaps=[...document.querySelectorAll('.chap')];let done=0;
 const labels=['Tocca per leggere','Tocca per scoprire','Tocca qui','Tocca per continuare'];
@@ -284,7 +352,7 @@ chaps.forEach((c,i)=>{
 function reveal(c,w){
   if(c.dataset.state=='typing'){c.dataset.skip=1;return}
   if(c.dataset.state)return;
-  c.dataset.state='typing';c.classList.remove('locked');w.classList.add('open');c.removeAttribute('aria-label');
+  c.dataset.state='typing';c.classList.remove('locked');if(c.dataset.emo)music.toSecond();w.classList.add('open');c.removeAttribute('aria-label');
   const targets=c.tagName=='P'?[c]:[...c.querySelectorAll('p')];
   const saved=targets.map(t=>t.innerHTML);
   targets.forEach(t=>{const tx=t.textContent;t.innerHTML='<span class="t"></span><span class="cur"></span><span class="r"></span>';t.querySelector('.r').textContent=tx;t._ch=Array.from(tx)});
@@ -368,7 +436,7 @@ function startFlight(){
   }
   function frame(now){
     const dt=Math.min(.05,(now-last)/1000);last=now;
-    const s=Math.min(W,H)*.045,ry=H*.78,speed=(state=='play'?1:.3)*H*.35;
+    const s=Math.max(26,Math.min(W*.075,H*.05)),ry=H*.76,speed=(state=='play'?1:.3)*H*.35;
     if(state=='land'||state=='done'){landing(dt,s);raf=requestAnimationFrame(frame);return}
     if(keys.ArrowLeft)tx=cl(tx-dt*1.2,.06,.94);if(keys.ArrowRight)tx=cl(tx+dt*1.2,.06,.94);
     x+=(tx-x)*Math.min(1,dt*10);const rx=x*W;
@@ -377,17 +445,17 @@ function startFlight(){
     for(const st of stars){st.y+=dt*st.z*(state=='play'?.35:.08);if(st.y>1)st.y-=1;g.fillStyle=`rgba(255,255,255,${st.z*.8})`;g.fillRect(st.x*W,st.y*H,st.z*1.6,st.z*(state=='play'?6:1.6))}
     if(state=='play'){
       prog=Math.min(1,prog+dt/24);spawnR-=dt;spawnH-=dt;
-      if(spawnR<=0){spawnR=R(1.3,2.1);rocks.push({x:R(.05,.95)*W,y:-40,r:R(.6,1.1)*s,a:0,va:R(-2,2),v:R(.9,1.4),pts:shape()})}
+      if(spawnR<=0){spawnR=R(1.3,2.1);rocks.push({x:R(.08,.92)*W,y:-60,r:R(.7,1.15)*s,a:0,va:R(-2,2),v:R(.9,1.4),pts:shape()})}
       if(spawnH<=0){spawnH=R(1,1.6);hs.push({x:R(.08,.92)*W,y:-30,v:R(.7,1),t:0})}
       if(prog>=1){state='land';endT=0;$('pbar').style.width='100%';$('hud').style.opacity=0}
     }
     $('pbar').style.width=(prog*100)+'%';
     // asteroidi e cuori
     for(const o of rocks){o.y+=o.v*speed*dt;o.a+=o.va*dt;rock(o);
-      if(state=='play'&&!o.hit&&Math.hypot(o.x-rx,o.y-(ry-s*.3))<o.r+s*.55){o.hit=1;shake=.35;flash=.3;prog=Math.max(0,prog-.03);for(let i=0;i<10;i++)fx.push({x:o.x,y:o.y,vx:R(-3,3),vy:R(-3,3),l:1,c:'#b8b2a8'})}}
+      if(state=='play'&&!o.hit&&Math.hypot(o.x-rx,o.y-(ry-s*.3))<o.r*.85+s*.45){o.hit=1;shake=.35;flash=.3;prog=Math.max(0,prog-.03);for(let i=0;i<10;i++)fx.push({x:o.x,y:o.y,vx:R(-3,3),vy:R(-3,3),l:1,c:'#b8b2a8'})}}
     rocks=rocks.filter(o=>o.y<H+60&&!o.hit);
-    for(const h of hs){h.y+=h.v*speed*dt;h.t+=dt;heart(h.x,h.y,s*.55*(1+Math.sin(h.t*6)*.08));
-      if(state=='play'&&Math.hypot(h.x-rx,h.y-(ry-s*.3))<s*1.1){h.got=1;hearts++;$('hearts').textContent='❤ '+hearts;for(let i=0;i<12;i++)fx.push({x:h.x,y:h.y,vx:R(-3,3),vy:R(-3,3),l:1,c:'#ff7a8c'})}}
+    for(const h of hs){h.y+=h.v*speed*dt;h.t+=dt;heart(h.x,h.y,s*.8*(1+Math.sin(h.t*6)*.08));
+      if(state=='play'&&Math.hypot(h.x-rx,h.y-(ry-s*.3))<s*1.3){h.got=1;hearts++;$('hearts').textContent='❤ '+hearts;for(let i=0;i<12;i++)fx.push({x:h.x,y:h.y,vx:R(-3,3),vy:R(-3,3),l:1,c:'#ff7a8c'})}}
     hs=hs.filter(h=>h.y<H+40&&!h.got);
     for(const p of fx){p.x+=p.vx;p.y+=p.vy;p.l-=dt*2;g.fillStyle=p.c;g.globalAlpha=Math.max(0,p.l);g.beginPath();g.arc(p.x,p.y,3,0,7);g.fill()}g.globalAlpha=1;fx=fx.filter(p=>p.l>0);
     g.save();g.translate(R(-shake,shake)*10,R(-shake,shake)*10);rocket(rx,ry,s,state=='play'?1:.4);g.restore();
