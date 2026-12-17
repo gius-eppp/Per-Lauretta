@@ -590,7 +590,7 @@ function startFlight(){
     const ex=W*.78,ey=H*.16,er=Math.min(W,H)*.07,eg=g.createRadialGradient(ex-er*.4,ey-er*.4,er*.1,ex,ey,er);eg.addColorStop(0,'#a8d8ff');eg.addColorStop(.6,'#2c6fd1');eg.addColorStop(1,'#0b2a66');g.fillStyle=eg;g.beginPath();g.arc(ex,ey,er,0,7);g.fill();
     g.save();g.beginPath();g.arc(ex,ey,er,0,7);g.clip();const sg2=g.createRadialGradient(ex-er*.4,ey-er*.4,er*.6,ex-er*.4,ey-er*.4,er*2);sg2.addColorStop(0,'rgba(0,0,12,0)');sg2.addColorStop(.7,'rgba(0,0,12,.08)');sg2.addColorStop(1,'rgba(0,0,12,.38)');g.fillStyle=sg2;g.fillRect(ex-er,ey-er,er*2,er*2);g.restore();
     const sg=g.createLinearGradient(0,surf,0,H);sg.addColorStop(0,'#cfc9b6');sg.addColorStop(1,'#6b665b');g.fillStyle=sg;g.beginPath();g.moveTo(0,surf+8);
-    for(let x=0;x<=W;x+=W/20)g.lineTo(x,surf+Math.sin(x*.02)*5+Math.sin(x*.07)*2);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+    for(let i=0;i<=24;i++){const x=i*W/24;g.lineTo(x,surf+Math.sin(x*.02)*5+Math.sin(x*.07)*2)}g.lineTo(W,H);g.lineTo(0,H);g.fill();
     for(const cr of craters){const x=cr.x*W,y=surf+16+cr.y*(H-surf-20),r=cr.r*W*(.6+cr.y);g.fillStyle='rgba(70,66,58,.4)';g.beginPath();g.ellipse(x,y,r,r*.32,0,0,7);g.fill()}
     // discesa lenta e dolce, motore acceso verso il basso
     const D=4.5,q=Math.max(0,Math.min(1,T/D)),e=1-(1-q)**3,land=surf-s*1.5,start=-s*3;
