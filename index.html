@@ -40,9 +40,9 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:4px}
 .env .b{position:absolute;inset:0;background:#f4f1ea;border-radius:10px;box-shadow:0 26px 60px #0009}
 .env .b::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(to top right,transparent 49.6%,#e2dccd 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,#e2dccd 50%,transparent 50.4%)}
 .env .f{position:absolute;inset:0 0 auto;height:60%;background:#ebe5d6;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;transform-origin:top;transition:transform .7s ease;z-index:2}
-.env .s{position:absolute;left:50%;top:54%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:30px;z-index:3;box-shadow:0 4px 12px #0005;animation:pulse 2.2s infinite}
+.env .s{position:absolute;left:50%;top:60%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font:600 28px/1 Lora,Georgia,serif;font-style:normal;padding-top:2px;z-index:3;box-shadow:0 4px 12px #0005;animation:pulse 2.2s infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
-.env:hover{transform:translateY(-4px) rotate(-1deg)}
+.env:hover{transform:translateY(-4px)}
 .cover .hint{color:#c9d2ea;font-size:15px;margin-top:28px}
 .opening .env .f{transform:rotateX(180deg)}
 .opening .env{transform:translateY(40px) scale(.95);opacity:0}
@@ -52,7 +52,7 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:4px}
     <h1 class="hand">Per Lauretta</h1>
     <p class="sub">una lettera, e qualche cosa nostra</p>
     <button class="env" id="openBtn" aria-label="Apri la lettera">
-      <span class="b"></span><span class="f"></span><span class="s hand">G</span>
+      <span class="b"></span><span class="f"></span><span class="s">G</span>
     </button>
     <p class="hint">Tocca la busta</p>
   </div>
