@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Per Lauretta</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1a33">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0f1a33;--night2:#1b2a52;--paper:#fff;--ink:#1c2236;--soft:#5b6275;--red:#e0475b;--glow:#ffd27a;--line:#e7e9ef}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{background:#0f1a33}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(120% 70% at 50% 0%,var(--night2),var(--night) 70%) fixed;color:var(--ink);font:17px/1.75 Lora,Georgia,serif;min-height:100vh;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--glow);outline-offset:4px}
+.hand{font-family:Caveat,"Comic Sans MS",cursive;font-weight:700}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- neve -->
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- copertina -->
+<style>
+.cover{min-height:100svh;display:grid;place-items:center;padding:24px;text-align:center;position:relative;z-index:1}
+.cover h1{font-size:clamp(46px,11vw,72px);line-height:1;color:#fff;margin:0 0 8px}
+.cover .sub{color:#c9d2ea;margin:0 0 34px;font-style:italic}
+.env{width:min(360px,84vw);aspect-ratio:3/2;position:relative;border:0;padding:0;background:none;transition:transform .5s,opacity .6s;perspective:900px}
+.env .b{position:absolute;inset:0;background:#f4f1ea;border-radius:10px;box-shadow:0 26px 60px #0009}
+.env .b::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(to top right,transparent 49.6%,#e2dccd 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,#e2dccd 50%,transparent 50.4%)}
+.env .f{position:absolute;inset:0 0 auto;height:60%;background:#ebe5d6;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;transform-origin:top;transition:transform .7s ease;z-index:2}
+.env .s{position:absolute;left:50%;top:54%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:30px;z-index:3;box-shadow:0 4px 12px #0005;animation:pulse 2.2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.env:hover{transform:translateY(-4px) rotate(-1deg)}
+.cover .hint{color:#c9d2ea;font-size:15px;margin-top:28px}
+.opening .env .f{transform:rotateX(180deg)}
+.opening .env{transform:translateY(40px) scale(.95);opacity:0}
+</style>
+<section class="cover" id="cover">
+  <div>
+    <h1 class="hand">Per Lauretta</h1>
+    <p class="sub">una lettera, e qualche cosa nostra</p>
+    <button class="env" id="openBtn" aria-label="Apri la lettera">
+      <span class="b"></span><span class="f"></span><span class="s hand">G</span>
+    </button>
+    <p class="hint">Tocca la busta</p>
+  </div>
+</section>
+
+<!-- lettera -->
+<style>
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px 60px}
+.sheet{background:var(--paper);border-radius:8px;padding:clamp(26px,6vw,60px);box-shadow:0 30px 80px #0008;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.sheet h2{font-size:clamp(40px,8vw,54px);line-height:1;margin:0 0 20px}
+.sheet p{margin:0 0 1.1em}
+.rev{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rev.in{opacity:1;transform:none}
+.sign{margin-top:2em}.sign p{margin:0 0 .3em}
+.sign .name{font-size:clamp(40px,7vw,52px);line-height:1;margin-top:.3em}
+.heart{color:var(--red)}
+.moment{margin:6px 0 34px;border:1px solid var(--line);border-radius:14px;padding:18px;background:#f8f9fc}
+.moment .lab{font-size:13px;color:var(--soft);margin:0 0 10px;font-style:italic}
+.btn{border:0;border-radius:999px;padding:11px 20px;min-height:44px;background:var(--night);color:#fff;font-size:15px}
+.btn.ghost{background:transparent;color:var(--night);border:1.5px solid var(--night)}
+</style>
+
+<style>
+.chap{position:relative;cursor:pointer;border-radius:8px;transition:filter .6s ease}
+.chap.locked{filter:blur(5px);user-select:none;-webkit-user-select:none}
+.chapwrap{position:relative}
+.tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;background:var(--night);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-size:14px;box-shadow:0 8px 24px #0f1a3355;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.chapwrap.open .tap{opacity:0}
+.chap .r{color:transparent}
+.chap .cur{display:inline-block;width:2px;height:1.05em;background:var(--ink);vertical-align:-.15em;margin-left:1px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.progress{position:sticky;top:0;z-index:5;height:4px;background:#ffffff22;margin:-40px -14px 36px;border-radius:0 0 4px 4px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--glow),var(--red));transition:width .6s ease}
+@media print{.chap.locked{filter:none}.tap,.progress{display:none!important}.chap .r{color:inherit}}
+</style>
+<main id="letter" class="hide">
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+<article class="sheet">
+  <h2 class="hand">Lauretta,</h2>
+
+  <p class="rev chap">scrivere lettere non è il mio forte. Questa l’avrò riscritta una decina di volte, cancellando più di quanto abbia scritto. Ma certe cose, dette a voce, mi escono sempre male, e soprattutto con la paura costante di essere frainteso. Scritte, almeno, restano.</p>
+
+  <p class="rev chap">L’altro giorno ci pensavo, e ancora non mi spiego come sia successo. Per anni ho collezionato persone sbagliate con una costanza quasi ammirevole, e poi, a ’na certa, sei arrivata tu. Potevi fermarti in superficie, sarebbe stato molto più semplice, e invece sei rimasta. Hai avuto la pazienza di scoprirmi un pezzo alla volta. Cosa ci hai trovato in me non l’ho ancora capito. Quello che io ho trovato in te, invece, lo so benissimo.</p>
+
+  <p class="rev chap">A pensarci, siamo partiti da due blocchi di imbarazzo. Alle prime uscite nessuno dei due sapeva da che parte cominciare, e ancora oggi non ho capito chi fosse messo peggio. Facciamo pareggio, così nessuno si offende. Poi è passata un’estate intera e a settembre eravamo imbucati sotto al palco di Carl Brave, con una faccia tosta che non so da dove abbiamo tirato fuori. Il famoso foliage in Sila, i milkshake in macchina tra una cazzata e l’altra. Non saprei dirti il giorno esatto in cui è cambiato qualcosa. So solo che a un certo punto ho smesso di cercare argomenti e ho cominciato a cercare te.</p>
+
+  <p class="rev chap">E poi ci sono i tuoi audio. Quelli che partono come un semplice aggiornamento sulla giornata e diventano podcast in più puntate, con digressioni, colpi di scena e almeno tre cambi di argomento, tanto che a un certo punto mi chiedo se stai ancora registrando o se il telefono ti è rimasto acceso in tasca. Non te l’ho mai detto, ma nei giorni no li vado a cercare. Ci sono state giornate in cui non avevo voglia di niente, è partito un tuo audio e senza accorgermene ero lì a sorridere da solo come uno scemo. Tu non lo sapevi, ma in quel momento mi stavi tirando su.</p>
+
+  <p class="rev chap">Di posti belli al mondo ce ne sono tanti, ma se qualcuno mi chiedesse dove sto meglio risponderei senza pensarci: nell’abitacolo, la sera, con te sul sedile accanto. Giriamo senza una meta, passiamo tre ore a scegliere un film da una lista di tre pagine, e intanto il tempo si ferma. Fuori può pure finire il mondo: noi probabilmente non ce ne accorgeremmo nemmeno, chiusi lì dentro nella nostra piccola semiosfera.</p>
+
+  <!-- momento: abitacolo -->
+  <style>
+  .car{position:relative;border-radius:12px;overflow:hidden;background:#05081a;aspect-ratio:16/11}
+  .car svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .car .met{opacity:0}
+  .car.world .met{opacity:1;animation:fall 1.6s linear infinite;animation-delay:var(--d)}
+  .car.world .sky1{stop-color:#4a1020}.car.world .sky2{stop-color:#1a0a1c}
+  .car stop{transition:stop-color 1.2s}
+  @keyframes fall{from{transform:translate(0,-30px)}to{transform:translate(-110px,110px)}}
+  .glow{animation:flick 3.4s steps(1) infinite}
+  @keyframes flick{0%{opacity:.85}18%{opacity:.6}31%{opacity:.95}47%{opacity:.7}63%{opacity:.9}80%{opacity:.55}}
+  .tw{animation:tw 3s ease-in-out infinite;animation-delay:var(--d)}
+  @keyframes tw{50%{opacity:.25}}
+  .cap{position:absolute;left:0;right:0;top:4%;margin:0;text-align:center;color:#dfe6ff;font-size:14px;text-shadow:0 1px 6px #000;padding:0 12px}
+  .carbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  </style>
+  <div class="moment rev lockm">
+    <p class="lab">noi due, nell’abitacolo, la sera</p>
+    <div class="car" id="car">
+      <svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="sky1" offset="0" stop-color="#0b1638"/><stop class="sky2" offset="1" stop-color="#1d2f5e"/></linearGradient>
+          <radialGradient id="scr" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bcd2ff" stop-opacity=".55"/><stop offset="1" stop-color="#bcd2ff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9db6ff"/><stop offset="1" stop-color="#9db6ff" stop-opacity="0"/></linearGradient>
+          <clipPath id="ws"><path d="M34 14 Q160 2 286 14 L306 100 Q160 88 14 100 Z"/></clipPath>
+        </defs>
+        <!-- fuori -->
+        <g clip-path="url(#ws)">
+          <rect width="320" height="110" fill="url(#sky)"/>
+          <g fill="#fff">
+            <circle class="tw" cx="60" cy="30" r="1" style="--d:0s"/><circle class="tw" cx="110" cy="22" r=".8" style="--d:1s"/><circle class="tw" cx="180" cy="34" r="1.1" style="--d:.4s"/><circle class="tw" cx="235" cy="20" r=".9" style="--d:1.6s"/><circle class="tw" cx="270" cy="44" r=".8" style="--d:.8s"/><circle class="tw" cx="88" cy="56" r=".7" style="--d:2s"/><circle class="tw" cx="205" cy="60" r=".7" style="--d:1.2s"/>
+          </g>
+          <circle cx="250" cy="36" r="9" fill="#f3eccf" opacity=".9"/>
+          <path d="M0 100 L40 78 L70 88 L110 70 L150 86 L200 72 L240 84 L290 68 L320 80 V110 H0 Z" fill="#0a1128"/>
+          <g fill="#ffb36b">
+            <circle class="met" cx="240" cy="10" r="3" style="--d:0s"/><circle class="met" cx="170" cy="4" r="2.4" style="--d:.55s"/><circle class="met" cx="295" cy="24" r="2" style="--d:1s"/><circle class="met" cx="120" cy="8" r="2.6" style="--d:.3s"/><circle class="met" cx="210" cy="0" r="2" style="--d:1.25s"/>
+          </g>
+        </g>
+        <!-- interno -->
+        <path d="M0 0 H320 V220 H0 Z M34 14 Q160 2 286 14 L306 100 Q160 88 14 100 Z" fill="#04060f" fill-rule="evenodd"/>
+        <path d="M14 100 Q160 88 306 100 L320 128 Q160 112 0 128 Z" fill="#0a0f22"/>
+        <rect x="150" y="14" width="20" height="8" rx="3" fill="#0b1022"/>
+        <!-- telefono col film -->
+        <rect x="140" y="80" width="40" height="24" rx="4" fill="#0a0e1c"/>
+        <rect class="glow" x="143" y="83" width="34" height="18" rx="2" fill="#a9c4ff"/>
+        <ellipse class="glow" cx="160" cy="130" rx="120" ry="70" fill="url(#scr)"/>
+        <!-- lui (sinistra) -->
+        <path d="M18 220 C20 186 44 168 84 162 C100 160 118 160 134 162 C160 166 178 178 186 200 L190 220 Z" fill="#070b1a"/>
+        <rect x="98" y="140" width="22" height="26" rx="8" fill="#070b1a"/>
+        <ellipse cx="108" cy="122" rx="27" ry="30" fill="#070b1a"/>
+        <path d="M84 108 Q104 84 132 104" fill="none" stroke="url(#rim)" stroke-width="2.6"/>
+        <path d="M40 178 Q80 160 132 162" fill="none" stroke="#9db6ff" stroke-width="1.2" opacity=".45"/>
+        <!-- lei (destra), con la testa sulla spalla di lui -->
+        <path d="M150 220 C150 196 168 180 200 176 C236 172 272 184 290 220 Z" fill="#0a0e21"/>
+        <path d="M200 176 C206 196 208 208 206 220 L230 220 C232 204 228 190 220 176 Z" fill="#070b19"/>
+        <g transform="rotate(-24 168 150)">
+          <path d="M140 150 C138 120 158 104 178 106 C200 108 210 128 206 150 C204 168 210 186 220 200 C198 202 180 194 168 182 C152 176 142 166 140 150 Z" fill="#0a0e21"/>
+          <ellipse cx="172" cy="140" rx="23" ry="27" fill="#0a0e21"/>
+          <path d="M150 124 Q168 102 194 116" fill="none" stroke="url(#rim)" stroke-width="2.6"/>
+        </g>
+        <!-- il braccio di lui intorno alle sue spalle -->
+        <path d="M150 170 C182 160 232 160 270 176 C278 180 276 190 268 188 C232 176 190 176 160 186 Z" fill="#0c1228"/>
+        <path d="M156 168 C190 158 234 160 268 176" fill="none" stroke="#9db6ff" stroke-width="1.4" opacity=".55"/>
+        <path d="M262 176 q8 -2 12 4 q-2 6 -10 6" fill="#0c1228"/>
+      </svg>
+      <p class="cap" id="cap">Lista film: 3 pagine</p>
+    </div>
+    <div class="carbtns">
+      <button class="btn" id="pick">Scegliamo il film</button>
+      <button class="btn ghost" id="world">Fuori finisce il mondo</button>
+    </div>
+  </div>
+  <p class="rev chap">Ma la cosa che mi tengo più stretta è come sei fatta dentro. Spesso non ti va di aprirti: preferisci scherzare e raccontare le tue incredibili avventure piuttosto che toccare certi tasti. Non perché non hai niente da dire, ma perché hai paura di dire la cosa sbagliata o di ferire qualcuno. Pensi prima agli altri e solo dopo a te, e non è affatto scontato. E quando qualcosa non va, te lo sistemi da sola, a modo tuo e con i tuoi tempi, senza pesare su nessuno. È una cosa che ammiro tantissimo di te. Però lasciatelo dire: saper fare tutto da sola non vuol dire doverlo fare sempre.</p>
+
+  <p class="rev chap">Forse è proprio per questo che hai un’intelligenza emotiva fuori dal comune. Ti accorgi di come sta una persona prima ancora che apra bocca. E poi hai un dono che non so spiegare: riesci a rendere bello qualsiasi momento. Con te pure tre ore passate a non scegliere un film diventano una delle serate migliori della settimana.</p>
+
+  <p class="rev chap">E più ti conosco, più me ne convinco: siamo molto più simili di quanto si possa credere. Diamo peso alle stesse cose, abbiamo gli stessi valori. Sul cibo, siamo ancora in piena trattativa 😩.</p>
+
+  <p class="rev chap">In te ho trovato la ragazza che ho sempre immaginato, e che a quanto pare esisteva pure fuori dalla mia testa.</p>
+
+  <p class="rev chap">Una cosa però devo dirtela, perché ho il sospetto che tu non te ne renda conto: hai un potenziale che fa quasi paura, ma sei sempre la prima a sottovalutarti. Io invece lo vedo benissimo, anche quando tu non ci credi. Non mi stupirei se un giorno ti venisse in mente di andare sulla luna, e nemmeno se ci arrivassi davvero. L’unica cosa che mi chiederei è se nel razzo c’è un sedile passeggero. Tanto, ormai, gli abitacoli sono il nostro posto.</p>
+
+  <!-- momento: luna -->
+  <style>
+  .launchcard{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:radial-gradient(80% 60% at 75% 25%,#2a3b6e,#060a1c 70%);display:grid;place-items:center;text-align:center;color:#fff}
+  .launchcard .lm{position:absolute;right:10%;top:12%;width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe9,#e3dcc0 60%,#bdb595);box-shadow:0 0 50px #fff4c855}
+  .launchcard .btn{position:relative;background:#fff;color:var(--night);font-weight:500}
+  #fly{position:fixed;inset:0;z-index:50;background:#000}
+  #fly canvas{position:absolute;inset:0;width:100%;height:100%}
+  #fly .ov{position:absolute;inset:0;display:grid;place-items:start center;padding-top:max(70px,12vh)!important;text-align:center;padding:24px;pointer-events:none}
+  #fly .ov div{opacity:0;transition:opacity 1s}
+  #fly .ov.show div{opacity:1;pointer-events:auto}
+  #fly .ov p{color:#fff;margin:.3em 0;text-shadow:0 2px 12px #000}
+  #fly .ov .big{font-size:clamp(30px,7vw,46px);line-height:1.1}
+  #fly .ov .crew{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+  #fly .ov .crew span{border:1.5px solid #ffffff99;border-radius:10px;padding:8px 14px;background:#0008;color:#fff;font-size:15px}
+  #fly .ov .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  #fly .ov .btn{background:#fff;color:var(--night)}
+  #fly .ov .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+  #fly .skip{position:absolute;top:14px;right:14px;z-index:2;background:#0007;color:#fff;border:1px solid #fff6;border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+  </style>
+  <div class="moment rev lockm">
+    <p class="lab">destinazione: luna</p>
+    <div class="launchcard">
+      <span class="lm"></span>
+      <button class="btn" id="launch">Accendi i motori</button>
+    </div>
+  </div>
+  <p class="rev chap">Quindi il mio augurio di Natale è uno solo: che ogni tanto ti metta al primo posto. E che un giorno tu riesca a vederti come ti vedo io. Che tu possa dire quello che senti senza il peso di fare qualche danno. Con me puoi farlo come ti viene: con i tuoi tempi o anche dentro una carrellata di 24 audio da 10 minuti l’uno. Io li ascolto tutti, fino all’ultimo secondo.</p>
+
+  <div class="sign rev chap">
+    <p>Buon Natale, Lauretta <span class="heart">❤</span></p>
+    <p>Ti voglio bene,</p>
+    <p class="name hand">Giuseppe</p>
+  </div>
+</article>
+
+<!-- fine -->
+<style>
+.end{text-align:center;color:#c9d2ea;margin-top:34px}
+.end .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.end .btn{background:#fff;color:var(--night)}
+.end .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.end small{display:block;margin-top:18px;opacity:.7}
+@media print{
+  @page{size:A4;margin:20mm 22mm}
+  body{background:#fff}
+  #snow,.cover,.moment,.end{display:none!important}
+  main{padding:0;max-width:none}
+  .sheet{box-shadow:none;padding:0;animation:none;font-size:12pt;line-height:1.6}
+  .rev{opacity:1!important;transform:none!important}
+  .sheet p{break-inside:avoid-page}
+}
+</style>
+<div class="end">
+  <div class="btns">
+    <button class="btn" id="print">Stampa la lettera</button>
+    <button class="btn ghost" id="again">Rileggila dall’inizio</button>
+  </div>
+  <small>Natale 2026</small>
+</div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* neve */
+const cv=$('snow'),cx=cv.getContext('2d');let flakes=[];
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;flakes=Array.from({length:Math.round(innerWidth/14)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*1.8+.6)*devicePixelRatio,v:(Math.random()*.5+.25)*devicePixelRatio,w:Math.random()*6}))}
+function snow(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='#ffffffb0';for(const f of flakes){f.y+=f.v;f.w+=.01;f.x+=Math.sin(f.w)*.3*devicePixelRatio;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}requestAnimationFrame(snow)}
+size();addEventListener('resize',size);if(!reduce)snow();
+
+/* apertura */
+const cover=$('cover'),letter=$('letter');
+$('openBtn').addEventListener('click',()=>{cover.classList.add('opening');setTimeout(()=>{cover.classList.add('hide');letter.classList.remove('hide');scrollTo(0,0)},reduce?0:700)});
+$('again').addEventListener('click',()=>scrollTo({top:0}));
+$('print').addEventListener('click',()=>{document.querySelectorAll('.rev').forEach(e=>e.classList.add('in'));print()});
+
+/* comparsa paragrafi */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(e=>reduce?e.classList.add('in'):io.observe(e));
+
+/* capitoli: sfocati, si svelano a macchina da scrivere */
+const chaps=[...document.querySelectorAll('.chap')];let done=0;
+const labels=['Tocca per leggere','Tocca per scoprire','Tocca qui','Tocca per continuare'];
+chaps.forEach((c,i)=>{
+  const w=document.createElement('div');w.className='chapwrap';c.before(w);w.appendChild(c);
+  const b=document.createElement('span');b.className='tap';b.textContent=i==chaps.length-1?'Tocca per l’ultima parte':labels[i%labels.length];w.appendChild(b);
+  c.classList.add('locked');c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('aria-label','Svela il capitolo '+(i+1));
+  const go=()=>reveal(c,w);
+  c.addEventListener('click',go);c.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}});
+});
+function reveal(c,w){
+  if(c.dataset.state=='typing'){c.dataset.skip=1;return}
+  if(c.dataset.state)return;
+  c.dataset.state='typing';c.classList.remove('locked');w.classList.add('open');c.removeAttribute('aria-label');
+  const targets=c.tagName=='P'?[c]:[...c.querySelectorAll('p')];
+  const saved=targets.map(t=>t.innerHTML);
+  targets.forEach(t=>{const tx=t.textContent;t.innerHTML='<span class="t"></span><span class="cur"></span><span class="r"></span>';t.querySelector('.r').textContent=tx;t._ch=Array.from(tx)});
+  let ti=0,k=0,lastT=performance.now();
+  const sp=reduce?0:16;
+  (function step(now){
+    const tg=targets[ti];
+    if(c.dataset.skip||reduce){targets.forEach((t,i)=>t.innerHTML=saved[i]);return fin()}
+    const n=Math.max(1,Math.floor((now-lastT)/sp));lastT=now;k=Math.min(tg._ch.length,k+n);
+    tg.querySelector('.t').textContent=tg._ch.slice(0,k).join('');tg.querySelector('.r').textContent=tg._ch.slice(k).join('');
+    if(k>=tg._ch.length){tg.innerHTML=saved[ti];ti++;k=0;if(ti>=targets.length)return fin()}
+    requestAnimationFrame(step);
+  })(performance.now());
+  function fin(){c.dataset.state='done';delete c.dataset.skip;done++;$('prog').style.width=(done/chaps.length*100)+'%';
+    const nx=w.nextElementSibling;if(nx&&nx.classList.contains('lockm'))nx.classList.add('unl');}
+}
+/* film */
+const steps=['Pagina 1 di 3… questo no','Pagina 2 di 3… forse… no','Pagina 3 di 3… e se ricominciassimo?','3 ore dopo: ancora indecisi','Serata perfetta lo stesso ❤'];
+let p=0,pt=null;
+$('pick').addEventListener('click',()=>{if(pt)return;p=0;$('cap').textContent=steps[0];pt=setInterval(()=>{p++;$('cap').textContent=steps[p];if(p>=steps.length-1){clearInterval(pt);pt=null}},1400)});
+$('world').addEventListener('click',()=>{const on=$('car').classList.toggle('world');$('world').textContent=on?'Noi? Non ce ne siamo accorti':'Fuori finisce il mondo';$('cap').textContent=on?'Fuori finisce il mondo. Dentro, il film.':'Lista film: 3 pagine'});
+
+/* lancio verso la luna */
+$('launch').addEventListener('click',startFlight);
+function startFlight(){
+  const fly=document.createElement('div');fly.id='fly';
+  fly.innerHTML='<canvas></canvas><button class="skip" id="skip">Chiudi</button><div class="ov" id="ov"><div><p class="big hand">Allunaggio riuscito</p><div class="crew"><span>Comandante: Lauretta</span><span>Sedile passeggero: Giuseppe</span></div><p>Te l’avevo detto: puoi arrivare dove vuoi.</p><p>Io, intanto, il sedile passeggero me lo tengo stretto.</p><p style="opacity:.85;font-style:italic">Tanto, ormai, gli abitacoli sono il nostro posto.</p><div class="row"><button class="btn" id="again2">Ripartiamo</button><button class="btn ghost" id="back">Torna alla lettera</button></div></div></div>';
+  document.body.appendChild(fly);document.body.style.overflow='hidden';
+  const c=fly.querySelector('canvas'),g=c.getContext('2d');
+  let W,H,D,raf,t0=performance.now();
+  const rs=()=>{D=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0)};rs();addEventListener('resize',rs);
+  const R=(a,b)=>a+Math.random()*(b-a),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+  const stars=Array.from({length:260},()=>({x:Math.random(),y:Math.random(),z:R(.2,1)}));
+  const craters=Array.from({length:22},()=>({x:Math.random(),y:R(0,1),r:R(.01,.06)}));
+  let parts=[];
+  const close=()=>{cancelAnimationFrame(raf);removeEventListener('resize',rs);fly.remove();document.body.style.overflow=''};
+  fly.querySelector('#skip').onclick=close;fly.querySelector('#back').onclick=close;
+  fly.querySelector('#again2').onclick=()=>{close();startFlight()};
+
+  function rocket(x,y,s,fl,ang=0){
+    g.save();g.translate(x,y);g.rotate(ang);
+    if(fl>0){const L=s*(2.2+Math.random()*.8)*fl,gr=g.createLinearGradient(0,s*1.5,0,s*1.5+L);gr.addColorStop(0,'#fff8e0');gr.addColorStop(.25,'#ffd27a');gr.addColorStop(.6,'#ff7a2e');gr.addColorStop(1,'rgba(255,60,20,0)');g.fillStyle=gr;g.beginPath();g.moveTo(-s*.28,s*1.5);g.quadraticCurveTo(0,s*1.5+L*1.2,s*.28,s*1.5);g.fill();
+      g.globalCompositeOperation='lighter';const hg=g.createRadialGradient(0,s*1.7,0,0,s*1.7,s*2.2*fl);hg.addColorStop(0,'rgba(255,190,100,.55)');hg.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=hg;g.beginPath();g.arc(0,s*1.7,s*2.2*fl,0,7);g.fill();g.globalCompositeOperation='source-over'}
+    g.fillStyle='#c9312f';g.beginPath();g.moveTo(-s*.45,s*.7);g.lineTo(-s*.9,s*1.6);g.lineTo(-s*.42,s*1.4);g.fill();g.beginPath();g.moveTo(s*.45,s*.7);g.lineTo(s*.9,s*1.6);g.lineTo(s*.42,s*1.4);g.fill();
+    const bg=g.createLinearGradient(-s*.5,0,s*.5,0);bg.addColorStop(0,'#9aa3b5');bg.addColorStop(.35,'#ffffff');bg.addColorStop(.7,'#e6e9f0');bg.addColorStop(1,'#7d8597');
+    g.fillStyle=bg;g.beginPath();g.moveTo(0,-s*1.9);g.bezierCurveTo(s*.55,-s*1.3,s*.5,-s*.2,s*.45,s*1.45);g.lineTo(-s*.45,s*1.45);g.bezierCurveTo(-s*.5,-s*.2,-s*.55,-s*1.3,0,-s*1.9);g.fill();
+    g.fillStyle='#c9312f';g.beginPath();g.moveTo(0,-s*1.9);g.bezierCurveTo(s*.3,-s*1.6,s*.4,-s*1.35,s*.43,-s*1.15);g.lineTo(-s*.43,-s*1.15);g.bezierCurveTo(-s*.4,-s*1.35,-s*.3,-s*1.6,0,-s*1.9);g.fill();
+    for(const [wy,wr] of [[-s*.6,s*.2],[s*.05,s*.16]]){g.fillStyle='#1a2544';g.beginPath();g.arc(0,wy,wr*1.25,0,7);g.fill();const wg=g.createRadialGradient(-wr*.3,wy-wr*.3,0,0,wy,wr);wg.addColorStop(0,'#ffe9b0');wg.addColorStop(1,'#d68a2e');g.fillStyle=wg;g.beginPath();g.arc(0,wy,wr,0,7);g.fill()}
+    g.fillStyle='#3a4256';g.fillRect(-s*.32,s*1.42,s*.64,s*.14);
+    g.restore();
+  }
+  function smoke(x,y,n,spread,up){for(let i=0;i<n;i++)parts.push({x:x+R(-6,6),y,vx:R(-spread,spread),vy:R(up*.3,up),r:R(6,14),a:R(.35,.6),gr:R(.4,.9),k:'s'})}
+  function drawParts(dt,dy){parts=parts.filter(p=>p.a>0.01);for(const p of parts){p.x+=p.vx*dt*60;p.y+=(p.vy+dy)*dt*60;p.vx*=.985;p.vy*=.985;p.r+=p.gr;p.a*=(p.f||.975);g.fillStyle=`rgba(${p.k=='d'?'190,186,170':'200,205,215'},${p.a})`;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}}
+
+  let last=performance.now(),shown=false,pshift=0;
+  function frame(now){
+    const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
+    const s=Math.min(W,H)*.055,cx=W/2;
+    let shake=0;
+    if(t<10.2){
+      // DECOLLO
+      const pad=H*.74,lt=Math.max(0,t-3.2),alt=55*lt*lt*(1+lt*.15)/1, follow=H*.5;
+      const ry=Math.max(follow,pad-alt),shift=Math.max(0,alt-(pad-follow));
+      const k=cl(shift/(H*4),0,1);
+      const top=`rgb(${11-9*k|0},${22-18*k|0},${56-48*k|0})`,bot=`rgb(${40-37*k|0},${62-56*k|0},${120-108*k|0})`;
+      const sk=g.createLinearGradient(0,0,0,H);sk.addColorStop(0,top);sk.addColorStop(1,bot);g.fillStyle=sk;g.fillRect(0,0,W,H);
+      const speed=lt*lt*2.2;
+      for(const st of stars){const y=((st.y*H+shift*.25*st.z)%H);const a=cl(.25+k,0,1)*st.z;g.strokeStyle=`rgba(255,255,255,${a})`;g.lineWidth=st.z*1.3;g.beginPath();g.moveTo(st.x*W,y);g.lineTo(st.x*W,y-Math.min(80,speed*st.z));g.stroke()}
+      // terra
+      const gy=pad+s*1.6+shift,Rg=W*2.2;
+      if(gy<H+40){const hg=g.createLinearGradient(0,gy-60,0,gy);hg.addColorStop(0,'rgba(255,180,120,0)');hg.addColorStop(1,'rgba(255,170,110,.25)');g.fillStyle=hg;g.fillRect(0,gy-60,W,60);
+        g.fillStyle='#070c1c';g.beginPath();g.arc(cx,gy+Rg,Rg,0,7);g.fill();
+        g.fillStyle='#0d1530';g.fillRect(cx-s*2.2,gy-s*.25,s*4.4,s*.25);
+        g.strokeStyle='#1a2340';g.lineWidth=3;g.beginPath();g.moveTo(cx+s*1.3,gy);g.lineTo(cx+s*1.3,gy-s*3.4+shift*0);g.stroke();
+        for(let i=0;i<14;i++){g.fillStyle=i%3?'#ffd27a55':'#ff6b6b55';g.fillRect((i*97%W),gy+6+(i*13%20),3,2)}}
+      if(t>9.2){g.fillStyle=`rgba(0,0,0,${cl((t-9.2),0,1)})`}
+      // fumo e motore
+      const fl=t<2.4?0:t<3.2?(t-2.4)/.8*.7:1;
+      if(fl>0&&t<4.6)smoke(cx,gy-4,t<3.6?5:2,6,-.3);
+      if(fl>0&&t>3.4&&t<9)for(let i=0;i<2;i++)parts.push({x:cx+R(-s*.2,s*.2),y:ry+s*1.7,vx:R(-.4,.4),vy:R(1,2),r:R(2,4),a:.35,gr:.5,k:'s',f:.93});
+      const dsh=shift-pshift;pshift=shift;drawParts(dt,dsh/(dt*60||1));
+      shake=t>2.6&&t<6?(t<3.6?4:4*(6-t)/2.4):0;
+      g.save();g.translate(R(-shake,shake),R(-shake,shake));rocket(cx,ry,s,fl);g.restore();
+      // conto alla rovescia
+      if(t<3.2){const n=3-Math.floor(t);const f=t%1;g.fillStyle=`rgba(255,255,255,${1-f})`;g.font=`700 ${Math.min(W,H)*.22*(1+f*.3)}px Caveat, cursive`;g.textAlign='center';g.textBaseline='middle';g.fillText(t<3?String(n):'',cx,H*.32)}
+      if(t>9.2){g.fillStyle=`rgba(0,0,0,${cl(t-9.2,0,1)})`;g.fillRect(0,0,W,H)}
+      if(t>10.1)parts=[];
+    }else{
+      // ALLUNAGGIO
+      const lt=t-10.2,surf=H*.78;
+      g.fillStyle='#02030a';g.fillRect(0,0,W,H);
+      for(const st of stars){g.fillStyle=`rgba(255,255,255,${st.z*.9})`;g.fillRect(st.x*W,st.y*surf,st.z*1.4,st.z*1.4)}
+      // la terra nel cielo
+      const ex=W*.8,ey=H*.18,er=Math.min(W,H)*.07;const eg=g.createRadialGradient(ex-er*.4,ey-er*.4,er*.1,ex,ey,er);eg.addColorStop(0,'#9fd3ff');eg.addColorStop(.6,'#2c6fd1');eg.addColorStop(1,'#0b2a66');g.fillStyle=eg;g.beginPath();g.arc(ex,ey,er,0,7);g.fill();
+      g.fillStyle='rgba(120,200,140,.55)';g.beginPath();g.ellipse(ex-er*.2,ey+er*.1,er*.35,er*.22,.5,0,7);g.fill();
+      g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.arc(ex+er*.35,ey+er*.15,er*1.02,0,7);g.fill();
+      // suolo lunare
+      const sg=g.createLinearGradient(0,surf,0,H);sg.addColorStop(0,'#bdb7a5');sg.addColorStop(1,'#5e5a50');g.fillStyle=sg;g.beginPath();g.moveTo(0,surf+10);
+      for(let x=0;x<=W;x+=W/24)g.lineTo(x,surf+Math.sin(x*.02)*6+Math.sin(x*.07)*3);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+      for(const cr of craters){const x=cr.x*W,y=surf+14+cr.y*(H-surf-14),r=cr.r*W*(.5+cr.y);g.fillStyle='rgba(60,56,48,.45)';g.beginPath();g.ellipse(x,y,r,r*.35,0,0,7);g.fill();g.fillStyle='rgba(230,226,210,.35)';g.beginPath();g.ellipse(x,y+r*.08,r*.85,r*.25,0,0,Math.PI);g.fill()}
+      // discesa
+      const T=4.2,q=cl(lt/T,0,1),land=surf-s*1.56,start=-s*3;
+      const ry=start+(land-start)*(1-(1-q)**3);
+      const fl=q<1?(q>.55?.8:.35):Math.max(0,1-(lt-T)*2);
+      if(q>.75&&q<1)parts.push({x:cx+R(-s,s),y:surf,vx:R(-3,3),vy:R(-.8,-.1),r:R(3,6),a:.35,gr:.2,k:'d',f:.95});
+      if(lt>T&&lt<T+.05)for(let i=0;i<18;i++)parts.push({x:cx+R(-s,s),y:surf,vx:R(-4,4),vy:R(-1,-.2),r:R(3,7),a:.45,gr:.25,k:'d',f:.95});
+      drawParts(dt,0);
+      g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(cx,surf+2,s*(.6+q*.4),s*.16,0,0,7);g.fill();
+      rocket(cx,ry,s,fl);
+      g.fillStyle=`rgba(0,0,0,${cl(1-lt*1.5,0,1)})`;g.fillRect(0,0,W,H);
+      if(lt>T+.9&&!shown){shown=true;fly.querySelector('#ov').classList.add('show')}
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
