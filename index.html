@@ -296,6 +296,13 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 .m-audio .dur{animation:durp 1.6s ease-in-out infinite}
 @keyframes durp{50%{opacity:.55}}
+.m-audio svg{height:124px}
+.m-audio .msg{opacity:0;animation:msgin .5s cubic-bezier(.2,1.3,.4,1) var(--d) forwards}
+@keyframes msgin{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+.m-audio .rec{opacity:0;animation:msgin .5s ease 2.5s forwards}
+.m-audio .recdot{animation:durp 1s ease-in-out 2.5s infinite}
+.m-audio .tdot{animation:tdot 1.2s ease-in-out calc(2.6s + var(--d)) infinite}
+@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-3px);opacity:1}}
 /* 5 cuore sul vetro appannato */
 .m-vetro .draw{stroke-dasharray:100;stroke-dashoffset:100;animation:drw 2.2s ease .6s forwards}
 @keyframes drw{to{stroke-dashoffset:0}}
@@ -621,9 +628,8 @@ const MINI=[
  <g transform="translate(100 34)"><path d="M10 0 L50 0 L44 60 L16 60 Z" fill="#fbe3ea" stroke="#e0a1b0" stroke-width="2"/><path d="M12 14 H48" stroke="#f3b7c6" stroke-width="10"/><path d="M34 0 L44 -22" stroke="#e0475b" stroke-width="4" stroke-linecap="round"/>
  ${[0,1,2].map(i=>`<circle class="bub" style="--d:${i*.5}s" cx="${22+i*8}" cy="8" r="2.5" fill="#fff"/>`).join('')}</g>
  ${[[60,'♪',0],[184,'♫',1],[78,'♫',2],[196,'♪',.5]].map(([x,n,d])=>`<text class="note" style="--d:${d}s" x="${x}" y="80" font-size="22" fill="#5b6275">${n}</text>`).join('')}</svg>`],
- ['tuoi audio','audio',`<svg viewBox="0 0 260 80"><rect x="10" y="14" width="240" height="52" rx="26" fill="#dcf8c6"/><circle cx="38" cy="40" r="16" fill="#25a35a"/><path d="M33 31 L46 40 L33 49 Z" fill="#fff"/>
- ${Array.from({length:22},(_,i)=>`<rect class="bar" style="--d:${(i%7)*.12}s" x="${64+i*6.6}" y="${40-6-((i*7)%11)}" width="3.6" height="${12+((i*7)%11)*2}" rx="1.8" fill="#25a35a"/>`).join('')}
- <text class="dur" x="214" y="45" font-size="13" fill="#3d6b4c">10:00</text></svg>`],
+ ['tuoi audio','audio',`<svg viewBox="0 0 220 132">${['1:42','3:15','2:08','4:51'].map((t,i)=>`<g class="msg" style="--d:${.2+i*.55}s"><rect x="30" y="${4+i*26}" width="160" height="22" rx="11" fill="#dcf8c6"/><circle cx="43" cy="${15+i*26}" r="7" fill="#25a35a"/><path d="M41 ${11+i*26} L47 ${15+i*26} L41 ${19+i*26} Z" fill="#fff"/>${Array.from({length:14},(_,j)=>`<rect x="${56+j*6}" y="${15+i*26-2-((j*5+i*3)%6)}" width="3" height="${4+((j*5+i*3)%6)*2}" rx="1.5" fill="#25a35a"/>`).join('')}<text x="182" y="${19+i*26}" text-anchor="end" font-size="10" fill="#3d6b4c" font-family="sans-serif">${t}</text></g>`).join('')}
+ <g class="rec"><rect x="30" y="108" width="160" height="22" rx="11" fill="#eef1f4"/><circle class="recdot" cx="44" cy="119" r="4.5" fill="#e0475b"/>${[0,1,2].map(j=>`<circle class="tdot" style="--d:${j*.2}s" cx="${100+j*10}" cy="119" r="2.6" fill="#8a93a6"/>`).join('')}</g></svg>`],
  ['Di posti belli','vetro',`<svg viewBox="0 0 240 100"><rect x="30" y="8" width="180" height="84" rx="14" fill="#c9d4e6"/><rect x="30" y="8" width="180" height="84" rx="14" fill="url(#fog)"/>
  <defs><linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f8" stop-opacity=".9"/><stop offset="1" stop-color="#dfe6f1" stop-opacity=".95"/></linearGradient></defs>
  <path class="draw" pathLength="100" d="M120 74 C88 54 96 26 120 40 C144 26 152 54 120 74 Z" fill="none" stroke="#9fb0cc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
