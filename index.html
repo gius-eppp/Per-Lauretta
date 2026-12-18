@@ -84,7 +84,7 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 .rev.in{opacity:1;transform:none}
 .sign{margin-top:2em}.sign p{margin:0 0 .3em}
 .sign .name{font-size:clamp(40px,7vw,52px);line-height:1;margin-top:.3em}
-.heart{color:var(--red)}
+.heart{color:var(--red);display:inline-block;cursor:pointer}
 .moment{margin:6px 0 34px;border:1px solid var(--line);border-radius:14px;padding:18px;background:#f8f9fc}
 .moment .lab{font-size:13px;color:var(--soft);margin:0 0 10px;font-style:italic}
 .btn{border:0;border-radius:999px;padding:11px 20px;min-height:44px;background:var(--night);color:#fff;font-size:15px}
@@ -255,6 +255,103 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 </article>
 
 <div class="closewrap hide" id="closewrap"><button class="btn" id="closeLetter">Chiudi la lettera</button></div>
+<!-- mini animazioni dopo ogni capitolo -->
+<style>
+.mini{position:relative;margin:-4px 0 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.mini.on{opacity:1;transform:none}
+.mini svg{height:86px;width:auto;max-width:100%;overflow:visible}
+.mini svg *{transform-box:fill-box;transform-origin:center}
+.mini .cap{display:block;text-align:center;min-height:22px;font:600 20px/1 Caveat,cursive;color:var(--soft);opacity:0;animation:capin .8s ease forwards;animation-delay:var(--cd,2.2s)}
+@keyframes capin{to{opacity:1}}
+/* 1 carta nel cestino */
+@keyframes tossX{0%{transform:translateX(0)}100%{transform:translateX(132px)}}
+@keyframes tossY{0%{transform:translateY(0)}45%{transform:translateY(-46px)}100%{transform:translateY(22px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.m-carta .bx{animation:tossX .9s linear both;animation-delay:var(--d)}
+.m-carta .by{animation:tossY .9s cubic-bezier(.3,0,.7,1) both;animation-delay:var(--d)}
+.m-carta .ball{animation:spin .9s linear both;animation-delay:var(--d)}
+.m-carta .bin{animation:wob .4s ease 2.75s both}
+@keyframes wob{30%{transform:rotate(-6deg)}70%{transform:rotate(4deg)}}
+.m-carta .bx.last{animation:none}.m-carta .by.last{animation:none}
+.m-carta .keep{opacity:0;animation:keep .6s ease 2.9s forwards}
+@keyframes keep{from{opacity:0;transform:translateY(8px) rotate(-8deg)}to{opacity:1;transform:none}}
+/* 2 tanti puntini grigi, poi tu */
+.m-tu .dot{animation:dim .5s ease forwards;animation-delay:var(--d)}
+@keyframes dim{to{opacity:.18;transform:scale(.7)}}
+.m-tu .hrt{opacity:0;animation:pop .9s cubic-bezier(.2,1.6,.4,1) 2.1s forwards}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.m-tu .glow{opacity:0;animation:glw 2.4s ease-in-out 2.4s infinite}
+@keyframes glw{0%,100%{opacity:.15;transform:scale(.9)}50%{opacity:.45;transform:scale(1.15)}}
+/* 3 la nostra storia: foglie, note, milkshake */
+.m-storia .leaf{animation:fall 3.6s ease-in var(--d) infinite;opacity:0}
+@keyframes fall{0%{opacity:0;transform:translate(0,-30px) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),90px) rotate(260deg)}}
+.m-storia .note{animation:float 3s ease-out var(--d) infinite;opacity:0}
+@keyframes float{0%{opacity:0;transform:translate(0,10px)}20%{opacity:1}100%{opacity:0;transform:translate(14px,-50px) rotate(15deg)}}
+.m-storia .bub{animation:bub 1.6s ease-in var(--d) infinite;opacity:0}
+@keyframes bub{0%{opacity:0;transform:translateY(0) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-26px) scale(1)}}
+/* 4 audio infinito */
+.m-audio .bar{animation:eq .9s ease-in-out var(--d) infinite alternate}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.m-audio .dur{animation:durp 1.6s ease-in-out infinite}
+@keyframes durp{50%{opacity:.55}}
+/* 5 cuore sul vetro appannato */
+.m-vetro .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:drw 2.2s ease .6s forwards}
+@keyframes drw{to{stroke-dashoffset:0}}
+.m-vetro .drop{opacity:0;animation:drip 2.4s ease-in var(--d) infinite}
+@keyframes drip{0%{opacity:0;transform:translateY(0)}20%{opacity:.8}100%{opacity:0;transform:translateY(26px)}}
+/* 6 il tulipano che si apre piano */
+.m-tulip .pl{transform-origin:50% 100%;animation:openL 2.6s cubic-bezier(.3,0,.2,1) .5s forwards}
+.m-tulip .pr{transform-origin:50% 100%;animation:openR 2.6s cubic-bezier(.3,0,.2,1) .5s forwards}
+@keyframes openL{to{transform:rotate(-24deg)}}
+@keyframes openR{to{transform:rotate(24deg)}}
+.m-tulip .stem{stroke-dasharray:120;stroke-dashoffset:120;animation:drw 1s ease forwards}
+.m-tulip .core{opacity:0;animation:pop .8s ease 2.4s forwards}
+/* 7 una barchetta, poi due */
+.m-barca .wave{animation:wv 3s linear infinite}
+@keyframes wv{to{transform:translateX(-40px)}}
+.m-barca .b1{animation:rock 2.4s ease-in-out infinite}
+@keyframes rock{50%{transform:translateY(3px) rotate(4deg)}}
+.m-barca .b2w{opacity:0;animation:arrive 2.2s cubic-bezier(.2,.8,.2,1) 1.6s forwards}
+@keyframes arrive{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
+.m-barca .b2{animation:rock 2.4s ease-in-out .7s infinite}
+/* 8 i momenti prendono colore */
+.m-colori .sq{fill:#d7dae2;animation:col .9s ease forwards;animation-delay:var(--d)}
+@keyframes col{to{fill:var(--c)}}
+.m-colori .spk{opacity:0;animation:twk 1.4s ease var(--d) infinite}
+@keyframes twk{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+/* 9 due pezzi che combaciano */
+.m-puzzle .pa{animation:inL 1.4s cubic-bezier(.3,0,.2,1) .4s both}
+.m-puzzle .pb{animation:inR 1.4s cubic-bezier(.3,0,.2,1) .4s both}
+@keyframes inL{from{transform:translateX(-44px) rotate(-10deg)}to{transform:none}}
+@keyframes inR{from{transform:translateX(44px) rotate(10deg)}to{transform:none}}
+.m-puzzle .snap{opacity:0;animation:snap .7s ease 1.8s forwards}
+@keyframes snap{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
+.m-puzzle .fork{animation:tug 1.2s ease-in-out 2.3s infinite}
+@keyframes tug{50%{transform:translateX(-3px) rotate(-6deg)}}
+.m-puzzle .fork2{animation:tug2 1.2s ease-in-out 2.3s infinite}
+@keyframes tug2{50%{transform:translateX(3px) rotate(6deg)}}
+/* 10 dalla testa alla realtà */
+.m-sogno .dash{stroke-dasharray:6 6;animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-24}}
+.m-sogno .real{opacity:0;animation:out 1.4s cubic-bezier(.2,1.4,.4,1) 1.4s forwards}
+@keyframes out{from{opacity:0;transform:translate(0,0) scale(.6)}to{opacity:1;transform:translate(70px,18px) scale(1)}}
+/* 11 stelle cadenti */
+.m-stelle .sh{opacity:0;animation:shoot 2.6s ease-in var(--d) infinite}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}60%{opacity:0;transform:translate(-120px,60px)}100%{opacity:0}}
+.m-stelle .tw{animation:twk 2s ease var(--d) infinite}
+/* 12 peonie che sbocciano */
+.m-peonia .pt{transform-origin:50% 50%;transform:scale(0);animation:bloom 1.6s cubic-bezier(.2,1.2,.4,1) var(--d) forwards}
+@keyframes bloom{to{transform:scale(1)}}
+/* 13 battito */
+.m-battito .ecg{stroke-dasharray:420;stroke-dashoffset:420;animation:drw 2s linear forwards}
+.m-battito .bh{opacity:0;animation:beat 1.1s ease 1.9s infinite}
+@keyframes beat{0%{opacity:1;transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}60%,100%{opacity:1;transform:scale(1)}}
+/* stelle cadenti spontanee e pioggia di cuori */
+.sstar{position:fixed;z-index:1;width:120px;height:2px;background:linear-gradient(90deg,#fff,transparent);border-radius:2px;pointer-events:none;opacity:0;transform-origin:left center}
+.hrain{position:fixed;top:-30px;z-index:60;pointer-events:none;font-size:22px;color:var(--red);will-change:transform}
+@media print{.mini{display:none!important}}
+</style>
+
 <!-- gran finale -->
 <style>
 .closewrap{text-align:center;margin:26px 0 4px}
@@ -511,6 +608,64 @@ const music=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else ctx.resume()});
   return{start,toSecond};
 })();
+/* mini animazioni: una piccola scena dopo ogni capitolo */
+const MINI=[
+ ['scrivere lettere','carta',`<svg viewBox="0 0 240 100"><g class="bin"><path d="M168 52 L212 52 L206 96 L174 96 Z" fill="#e7e9f0" stroke="#9aa3b5" stroke-width="2"/><path d="M164 52 H216" stroke="#9aa3b5" stroke-width="3" stroke-linecap="round"/></g>
+ ${[0,1,2].map(i=>`<g class="bx" style="--d:${.2+i*.8}s"><g class="by" style="--d:${.2+i*.8}s"><g class="ball" style="--d:${.2+i*.8}s"><circle cx="40" cy="58" r="9" fill="#fff" stroke="#b8bfce" stroke-width="1.5"/><path d="M34 55 l6 4 l5 -5 M36 62 l6 -2" stroke="#c9cfdb" fill="none"/></g></g></g>`).join('')}
+ <g class="keep"><rect x="20" y="20" width="44" height="56" rx="3" fill="#fff" stroke="#b8bfce"/><path d="M27 32h30M27 40h30M27 48h24M27 56h28" stroke="#dfe3ec" stroke-width="3" stroke-linecap="round"/><path d="M46 66 l5 5 l9 -11" stroke="#e0475b" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg><span class="cap" style="--cd:3.2s">tentativo n° 10</span>`],
+ ['altro giorno','tu',`<svg viewBox="0 0 240 90">${[0,1,2,3,4,5].map(i=>`<circle class="dot" style="--d:${.2+i*.28}s" cx="${22+i*34+(i>2?40:0)}" cy="45" r="8" fill="#9aa3b5"/>`).join('')}
+ <circle class="glow" cx="140" cy="45" r="26" fill="#ffd27a"/><path class="hrt" d="M140 60 C116 44 124 26 140 36 C156 26 164 44 140 60 Z" fill="#e0475b"/></svg><span class="cap" style="--cd:2.6s">a ’na certa…</span>`],
+ ['A pensarci','storia',`<svg viewBox="0 0 260 100">${[[30,'#e8772e',30,0],[70,'#c9402c',-20,.6],[110,'#f0a12a',25,1.2],[200,'#d0552b',-30,.3],[230,'#e8772e',20,1.8],[160,'#b8352a',-15,2.4]].map(([x,c,dx,d])=>`<path class="leaf" style="--x:${dx}px;--d:${d}s" d="M${x} 10 q8 -8 16 0 q-8 10 -16 0z" fill="${c}"/>`).join('')}
+ <g transform="translate(100 34)"><path d="M10 0 L50 0 L44 60 L16 60 Z" fill="#fbe3ea" stroke="#e0a1b0" stroke-width="2"/><path d="M12 14 H48" stroke="#f3b7c6" stroke-width="10"/><path d="M34 0 L44 -22" stroke="#e0475b" stroke-width="4" stroke-linecap="round"/>
+ ${[0,1,2].map(i=>`<circle class="bub" style="--d:${i*.5}s" cx="${22+i*8}" cy="8" r="2.5" fill="#fff"/>`).join('')}</g>
+ ${[[190,'♪',0],[215,'♫',1],[240,'♪',2]].map(([x,n,d])=>`<text class="note" style="--d:${d}s" x="${x}" y="80" font-size="22" fill="#5b6275">${n}</text>`).join('')}</svg><span class="cap" style="--cd:1.5s">settembre, sotto al palco</span>`],
+ ['tuoi audio','audio',`<svg viewBox="0 0 260 80"><rect x="10" y="14" width="240" height="52" rx="26" fill="#dcf8c6"/><circle cx="38" cy="40" r="16" fill="#25a35a"/><path d="M33 31 L46 40 L33 49 Z" fill="#fff"/>
+ ${Array.from({length:22},(_,i)=>`<rect class="bar" style="--d:${(i%7)*.12}s" x="${64+i*6.6}" y="${40-6-((i*7)%11)}" width="3.6" height="${12+((i*7)%11)*2}" rx="1.8" fill="#25a35a"/>`).join('')}
+ <text class="dur" x="214" y="45" font-size="13" fill="#3d6b4c">10:00</text></svg><span class="cap" style="--cd:1s">audio 1 di 24</span>`],
+ ['Di posti belli','vetro',`<svg viewBox="0 0 240 100"><rect x="30" y="8" width="180" height="84" rx="14" fill="#c9d4e6"/><rect x="30" y="8" width="180" height="84" rx="14" fill="url(#fog)"/>
+ <defs><linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f8" stop-opacity=".9"/><stop offset="1" stop-color="#dfe6f1" stop-opacity=".95"/></linearGradient></defs>
+ <path class="draw" d="M120 74 C88 54 96 26 120 40 C144 26 152 54 120 74 Z" fill="none" stroke="#9fb0cc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ ${[[98,58,1.2],[142,52,2],[120,76,2.8]].map(([x,y,d])=>`<ellipse class="drop" style="--d:${d}s" cx="${x}" cy="${y}" rx="1.8" ry="3" fill="#9fb0cc"/>`).join('')}</svg>`],
+ ['Ma la cosa','tulip',`<svg viewBox="0 0 120 110"><path class="stem" d="M60 106 C60 86 58 74 60 58" stroke="#3f8f5a" stroke-width="4" fill="none"/><path d="M60 92 C46 84 40 74 42 66 C52 70 58 80 60 92" fill="#4ea66a"/>
+ <circle class="core" cx="60" cy="40" r="7" fill="#ffd27a"/>
+ <path class="pl" d="M60 58 C44 56 40 36 46 20 C54 28 58 40 60 58 Z" fill="#e8577a"/><path class="pr" d="M60 58 C76 56 80 36 74 20 C66 28 62 40 60 58 Z" fill="#e8577a"/><path d="M60 58 C52 46 52 28 60 16 C68 28 68 46 60 58 Z" fill="#f27a96"/></svg><span class="cap" style="--cd:2.8s">piano piano</span>`],
+ ['Forse è proprio','colori',`<svg viewBox="0 0 260 80">${['#ffd27a','#f27a96','#7fb3ff','#8fd19e','#c49bff','#ffb36b'].map((c,i)=>`<rect class="sq" style="--c:${c};--d:${.3+i*.35}s" x="${14+i*40}" y="22" width="32" height="32" rx="9"/><path class="spk" style="--d:${.6+i*.35}s" d="M${30+i*40} 10 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z" fill="#ffd27a"/>`).join('')}</svg><span class="cap" style="--cd:2.6s">qualsiasi momento</span>`],
+ ['E più ti conosco','puzzle',`<svg viewBox="0 0 240 100"><g class="pa"><path d="M60 20 H110 V40 a10 10 0 1 1 0 20 V80 H60 Z" fill="#7fb3ff"/></g><g class="pb"><path d="M110 20 H160 V80 H110 V60 a10 10 0 1 0 0 -20 Z" fill="#f27a96"/></g>
+ <circle class="snap" cx="110" cy="50" r="30" fill="none" stroke="#ffd27a" stroke-width="3"/>
+ <g transform="translate(184 30)"><path d="M10 40 L34 40 L22 6 Z" fill="#ffcf6b" stroke="#e8a33b" stroke-width="2"/><circle cx="20" cy="28" r="3" fill="#d94a3a"/><circle cx="26" cy="34" r="2.5" fill="#d94a3a"/>
+ <g class="fork"><path d="M2 46 L12 30" stroke="#9aa3b5" stroke-width="3" stroke-linecap="round"/></g><g class="fork2"><path d="M44 46 L32 30" stroke="#9aa3b5" stroke-width="3" stroke-linecap="round"/></g></g></svg><span class="cap" style="--cd:2.4s">sul cibo… trattiamo</span>`],
+ ['In te ho trovato','sogno',`<svg viewBox="0 0 240 100"><path d="M40 56 C24 56 22 34 40 34 C42 18 70 16 76 30 C90 20 110 30 104 44 C118 48 114 66 98 64 C92 76 66 76 60 66 C50 72 38 66 40 56 Z" fill="#eef1f7" stroke="#c9d0de" stroke-width="2"/><circle cx="34" cy="78" r="5" fill="#eef1f7" stroke="#c9d0de"/><circle cx="24" cy="90" r="3" fill="#eef1f7" stroke="#c9d0de"/>
+ <path class="dash" d="M72 60 C58 50 62 36 72 43 C82 36 86 50 72 60 Z" fill="none" stroke="#e0475b" stroke-width="2"/>
+ <path class="real" d="M72 60 C58 50 62 36 72 43 C82 36 86 50 72 60 Z" fill="#e0475b"/></svg><span class="cap" style="--cd:2.4s">esisteva davvero</span>`],
+ ['Una cosa però','stelle',`<svg viewBox="0 0 260 90"><rect x="0" y="0" width="260" height="90" rx="14" fill="#101a3a"/>${[[40,20,0],[90,60,.6],[150,30,1.1],[210,70,.3],[230,18,1.6],[120,78,.9]].map(([x,y,d])=>`<circle class="tw" style="--d:${d}s" cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('')}
+ ${[[220,12,0],[160,8,1.3]].map(([x,y,d])=>`<g class="sh" style="--d:${d}s"><path d="M${x} ${y} l40 -20" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/><circle cx="${x}" cy="${y}" r="2.4" fill="#fff"/></g>`).join('')}
+ <circle cx="222" cy="44" r="16" fill="#f3eccf"/></svg>`],
+ ['Quindi il mio augurio','peonia',`<svg viewBox="0 0 240 110">${[[80,58,.2],[160,62,.9],[120,44,.55]].map(([x,y,d])=>`<g transform="translate(${x} ${y})"><path d="M0 50 C0 30 2 20 0 10" stroke="#3f8f5a" stroke-width="3" fill="none"/>${[22,17,12,7].map((r,i)=>`<circle class="pt" style="--d:${d+i*.18}s" r="${r}" fill="${['#f7b2c6','#f28fab','#ec6f92','#e0475b'][i]}"/>`).join('')}</g>`).join('')}</svg><span class="cap" style="--cd:2s">per te</span>`],
+ ['SIGN','battito',`<svg viewBox="0 0 260 70"><path class="ecg" d="M4 40 H70 L80 40 L88 20 L96 58 L104 30 L112 40 H170" fill="none" stroke="#e0475b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+ <path class="bh" d="M200 52 C176 36 184 16 200 28 C216 16 224 36 200 52 Z" fill="#e0475b"/></svg>`]
+];
+function addMini(c,w){
+  const key=c.classList.contains('sign')?'SIGN':c.textContent.trim().slice(0,40);
+  const m=MINI.find(([k])=>key.includes(k));if(!m||w.nextElementSibling?.classList.contains('mini'))return;
+  const d=document.createElement('div');d.className='mini m-'+m[1];d.setAttribute('aria-hidden','true');d.innerHTML=m[2];
+  w.after(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+}
+/* stelle cadenti ogni tanto, e una quando tocchi il cielo */
+function shootStar(x,y){
+  if(reduce)return;
+  const s=document.createElement('div');s.className='sstar';s.style.left=(x??Math.random()*innerWidth*.8+innerWidth*.2)+'px';s.style.top=(y??Math.random()*innerHeight*.35)+'px';
+  document.body.appendChild(s);
+  s.animate([{opacity:0,transform:'rotate(155deg) translateX(0)'},{opacity:1,offset:.15},{opacity:0,transform:'rotate(155deg) translateX(-'+(innerWidth*.5)+'px)'}],{duration:1300,easing:'cubic-bezier(.3,0,.6,1)'}).finished.then(()=>s.remove());
+}
+setInterval(()=>{if(!document.hidden&&!document.getElementById('fin')&&!document.getElementById('fly'))shootStar()},9000);
+document.addEventListener('click',e=>{if(e.target===document.body||e.target.classList.contains('sky')||e.target.id==='snow'||e.target.tagName==='MAIN'||e.target.classList.contains('end'))shootStar(e.clientX,e.clientY)});
+/* sorpresa: tocca il cuore della firma 3 volte */
+let hearts=0;
+document.addEventListener('click',e=>{const h=e.target.closest('.sign .heart');if(!h)return;h.animate([{transform:'scale(1)'},{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:350,easing:'ease-out'});
+  if(++hearts>=3){hearts=0;for(let i=0;i<34;i++){const r=document.createElement('span');r.className='hrain';r.textContent='❤';r.style.left=Math.random()*100+'vw';r.style.fontSize=(14+Math.random()*20)+'px';document.body.appendChild(r);
+    r.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${innerHeight+60}px) rotate(${Math.random()*80-40}deg)`,opacity:.9}],{duration:2400+Math.random()*1800,delay:Math.random()*900,easing:'cubic-bezier(.3,0,.7,1)'}).finished.then(()=>r.remove())}}});
+
 /* capitoli: sfocati, si svelano a macchina da scrivere */
 const chaps=[...document.querySelectorAll('.chap')];let done=0;
 const labels=['Tocca per leggere','Tocca per scoprire','Tocca qui','Tocca per continuare'];
@@ -539,7 +694,7 @@ function reveal(c,w){
     requestAnimationFrame(step);
   })(performance.now());
   function fin(){c.dataset.state='done';delete c.dataset.skip;done++;$('prog').style.width=(done/chaps.length*100)+'%';
-    if(done>=chaps.length)$('closewrap').classList.remove('hide');const nx=w.nextElementSibling;if(nx&&nx.classList.contains('lockm'))nx.classList.add('unl');}
+    if(done>=chaps.length)$('closewrap').classList.remove('hide');const nx=w.nextElementSibling;if(nx&&nx.classList.contains('lockm'))nx.classList.add('unl');addMini(c,w);}
 }
 /* film */
 const steps=['Pagina 1 di 3… questo no','Pagina 2 di 3… forse… no','Pagina 3 di 3… e se ricominciassimo?','3 ore dopo: ancora indecisi','Serata perfetta lo stesso ❤'];
