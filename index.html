@@ -410,8 +410,8 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 .fend .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .fend .btn{background:#fff;color:var(--night)}
 .fend .btn.ghost{background:transparent;color:#fff;border-color:#fff}
-.fend .ps{color:#fff;opacity:0;margin:26px auto 0;max-width:320px;font-size:clamp(22px,6vw,28px);line-height:1.2;transform:translateY(8px) rotate(-2deg);transition:opacity 1.2s ease 1.8s,transform 1.2s ease 1.8s;text-shadow:0 2px 14px #000a}
-.fend.show .ps{opacity:.92;transform:rotate(-2deg)}
+.fend .ps{color:#fff;opacity:0;margin:24px auto 0;max-width:320px;font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.4;transform:translateY(8px);transition:opacity 1.2s ease 1.8s,transform 1.2s ease 1.8s;text-shadow:0 2px 14px #000a}
+.fend.show .ps{opacity:.85;transform:none}
 @media print{#fin,.closewrap{display:none!important}}
 </style>
 
@@ -516,7 +516,7 @@ function finale(){
      '<div class="pn p2"><i class="sf"></i></div>'+
      '<div class="pn p3"><i class="sf"></i><i class="bk"></i><span class="shade"></span></div>'+
    '</div></div></div><div class="zp"></div>'+
-   '<div class="fend" id="fend"><p class="hand">Buon Natale, Lauretta <span class="heart">❤</span></p><div class="row"><button class="btn" id="finPdf">Salva in PDF</button><button class="btn ghost" id="finAgain">Rivedi il finale</button><button class="btn ghost" id="finBack">Torna alla lettera</button></div><div class="ps hand">P.S. dopo questa, quanti punti ho guadagnato?</div></div>';
+   '<div class="fend" id="fend"><p class="hand">Buon Natale, Lauretta <span class="heart">❤</span></p><div class="row"><button class="btn" id="finPdf">Salva in PDF</button><button class="btn ghost" id="finAgain">Rivedi il finale</button><button class="btn ghost" id="finBack">Torna alla lettera</button></div><div class="ps">P.S. dopo questa, quanti punti ho guadagnato?</div></div>';
   document.body.appendChild(F);document.body.style.overflow='hidden';
   const $$=q=>F.querySelector(q),c=$$('canvas'),g=c.getContext('2d'),stage=$$('#stage'),tilt=$$('.tilt'),ltr=$$('#ltr');
   const p1=$$('.p1'),p3=$$('.p3'),flap=$$('.flap'),flapw=$$('.flapw'),seal=$$('.eseal'),sh=$$('.sh'),eps=[...F.querySelectorAll('.ep')];
