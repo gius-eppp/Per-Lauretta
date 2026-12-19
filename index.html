@@ -124,10 +124,15 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
   .car{position:relative;border-radius:12px;overflow:hidden;background:#05081a;aspect-ratio:16/11}
   .car svg{position:absolute;inset:0;width:100%;height:100%;display:block}
   .car .met{opacity:0}
-  .car.world .met{opacity:1;animation:fall 1.6s linear infinite;animation-delay:var(--d)}
+  .car.world .met{opacity:1;animation:metfall 1.6s linear infinite;animation-delay:var(--d)}
+  .car .him,.car .her,.car .arm{transform-box:view-box;transition:transform 1.3s cubic-bezier(.45,0,.25,1)}
+  .car .him{transform-origin:100px 220px}.car .her{transform-origin:225px 220px}.car .arm{transform-origin:150px 180px}
+  .car.world .him{transform:translate(6px,0) rotate(5deg)}
+  .car.world .her{transform:translate(-8px,2px) rotate(-7deg)}
+  .car.world .arm{transform:translate(-6px,-3px) rotate(-3deg)}
   .car.world .sky1{stop-color:#4a1020}.car.world .sky2{stop-color:#1a0a1c}
   .car stop{transition:stop-color 1.2s}
-  @keyframes fall{from{transform:translate(0,-30px)}to{transform:translate(-110px,110px)}}
+  @keyframes metfall{from{transform:translate(0,-30px)}to{transform:translate(-110px,110px)}}
   .glow{animation:flick 3.4s steps(1) infinite}
   @keyframes flick{0%{opacity:.85}18%{opacity:.6}31%{opacity:.95}47%{opacity:.7}63%{opacity:.9}80%{opacity:.55}}
   .tw{animation:tw 3s ease-in-out infinite;animation-delay:var(--d)}
@@ -152,9 +157,8 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
           </g>
           <circle cx="250" cy="36" r="9" fill="#f3eccf" opacity=".9"/>
           <path d="M0 100 L40 78 L70 88 L110 70 L150 86 L200 72 L240 84 L290 68 L320 80 V110 H0 Z" fill="#0a1128"/>
-          <g fill="#ffb36b">
-            <circle class="met" cx="240" cy="10" r="3" style="--d:0s"/><circle class="met" cx="170" cy="4" r="2.4" style="--d:.55s"/><circle class="met" cx="295" cy="24" r="2" style="--d:1s"/><circle class="met" cx="120" cy="8" r="2.6" style="--d:.3s"/><circle class="met" cx="210" cy="0" r="2" style="--d:1.25s"/>
-          </g>
+          <defs><linearGradient id="tail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffb36b" stop-opacity="0"/><stop offset="1" stop-color="#ffd9a8"/></linearGradient></defs>
+          <g><g class="met" style="--d:0s"><path d="M240 10 l18 -18" stroke="url(#tail)" stroke-width="2.7" stroke-linecap="round"/><circle cx="240" cy="10" r="3" fill="#ffe2b8"/></g><g class="met" style="--d:0.55s"><path d="M170 4 l18 -18" stroke="url(#tail)" stroke-width="2.2" stroke-linecap="round"/><circle cx="170" cy="4" r="2.4" fill="#ffe2b8"/></g><g class="met" style="--d:1s"><path d="M295 24 l18 -18" stroke="url(#tail)" stroke-width="1.8" stroke-linecap="round"/><circle cx="295" cy="24" r="2" fill="#ffe2b8"/></g><g class="met" style="--d:0.3s"><path d="M120 8 l18 -18" stroke="url(#tail)" stroke-width="2.3" stroke-linecap="round"/><circle cx="120" cy="8" r="2.6" fill="#ffe2b8"/></g><g class="met" style="--d:1.25s"><path d="M210 0 l18 -18" stroke="url(#tail)" stroke-width="1.8" stroke-linecap="round"/><circle cx="210" cy="0" r="2" fill="#ffe2b8"/></g><g class="met" style="--d:0.8s"><path d="M275 -6 l18 -18" stroke="url(#tail)" stroke-width="2.0" stroke-linecap="round"/><circle cx="275" cy="-6" r="2.2" fill="#ffe2b8"/></g></g>
         </g>
         <!-- interno -->
         <path d="M0 0 H320 V220 H0 Z M34 14 Q160 2 286 14 L306 100 Q160 88 14 100 Z" fill="#04060f" fill-rule="evenodd"/>
@@ -165,12 +169,15 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
         <rect class="glow" x="143" y="83" width="34" height="18" rx="2" fill="#a9c4ff"/>
         <ellipse class="glow" cx="160" cy="130" rx="120" ry="70" fill="url(#scr)"/>
         <!-- lui (sinistra) -->
+        <g class="him">
         <path d="M18 220 C20 186 44 168 84 162 C100 160 118 160 134 162 C160 166 178 178 186 200 L190 220 Z" fill="#070b1a"/>
         <rect x="98" y="140" width="22" height="26" rx="8" fill="#070b1a"/>
         <ellipse cx="108" cy="122" rx="27" ry="30" fill="#070b1a"/>
         <path d="M84 108 Q104 84 132 104" fill="none" stroke="url(#rim)" stroke-width="2.6"/>
         <path d="M40 178 Q80 160 132 162" fill="none" stroke="#9db6ff" stroke-width="1.2" opacity=".45"/>
+        </g>
         <!-- lei (destra), con la testa sulla spalla di lui -->
+        <g class="her">
         <path d="M150 220 C150 196 168 180 200 176 C236 172 272 184 290 220 Z" fill="#0a0e21"/>
         <path d="M200 176 C206 196 208 208 206 220 L230 220 C232 204 228 190 220 176 Z" fill="#070b19"/>
         <g transform="rotate(-24 168 150)">
@@ -178,10 +185,13 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
           <ellipse cx="172" cy="140" rx="23" ry="27" fill="#0a0e21"/>
           <path d="M150 124 Q168 102 194 116" fill="none" stroke="url(#rim)" stroke-width="2.6"/>
         </g>
+        </g>
         <!-- il braccio di lui intorno alle sue spalle -->
+        <g class="arm">
         <path d="M150 170 C182 160 232 160 270 176 C278 180 276 190 268 188 C232 176 190 176 160 186 Z" fill="#0c1228"/>
         <path d="M156 168 C190 158 234 160 268 176" fill="none" stroke="#9db6ff" stroke-width="1.4" opacity=".55"/>
         <path d="M262 176 q8 -2 12 4 q-2 6 -10 6" fill="#0c1228"/>
+        </g>
       </svg>
     </div>
     <p class="cap" id="cap">Lista film: 3 pagine</p>
