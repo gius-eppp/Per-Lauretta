@@ -778,7 +778,23 @@ function makeSfx(ctx,dest){
   return (name,at=0)=>{const f=S[name.split(':')[0]];base=at;if(f)try{f(+name.split(':')[1]||0)}catch(e){}base=0};
 }
 let _sfx=null;
-const SFX=name=>{if(reduce)return;const c=music.ac();if(!c)return;if(!_sfx)_sfx=makeSfx(c,music.out());_sfx(name)};
+/* vibrazione leggerissima, come il feedback dei tasti: Android con vibrate, iPhone con il piccolo "tic" degli interruttori di Safari */
+const HAP=(()=>{
+  const canV='vibrate' in navigator,iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+  let lab=null;
+  const tick=()=>{try{if(!lab){const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='hsw';i.tabIndex=-1;i.setAttribute('aria-hidden','true');
+    lab=document.createElement('label');lab.htmlFor='hsw';lab.setAttribute('aria-hidden','true');
+    [i,lab].forEach(e=>{e.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';document.body.appendChild(e)})}lab.click()}catch(e){}};
+  const buzz=pat=>{if(canV){try{navigator.vibrate(pat)}catch(e){}}else if(iOS){let t=0;pat.forEach((d,i)=>{if(i%2==0)setTimeout(tick,t);t+=d})}};
+  // [secondi dopo l'effetto, schema in millisecondi: vibra, pausa, vibra...]
+  const M={open:[[0,[10]]],reveal:[[0,[6]]],
+    carta:[[1.05,[8]],[1.8,[8]],[2.55,[8]]],tu:[[2.15,[10]]],audio:[[.26,[6]],[.81,[6]],[1.36,[6]],[1.91,[6]]],
+    puzzle:[[1.8,[12]]],sogno:[[1.65,[8]]],battito:[[1,[14,140,9]],[1.9,[14,140,9]],[3,[10,140,7]]],
+    worldOn:[[0,[12]]],page:[[0,[5]]],launch:[[0,[15]]],heart:[[0,[8]]],hit:[[0,[25]]],land:[[0,[18,90,10]]],
+    fold:[[0,[6]]],flap:[[0,[10]]],seal:[[0,[16]]],takeoff:[[0,[10]]],star:[[0,[6,70,6]]],sign:[[0,[8]]],rain:[[0,[8,60,8,60,8]]]};
+  return name=>{if(!canV&&!iOS)return;(M[name.split(':')[0]]||[]).forEach(([t,pat])=>t?setTimeout(()=>buzz(pat),t*1000):buzz(pat))};
+})();
+const SFX=name=>{HAP(name);if(reduce)return;const c=music.ac();if(!c)return;if(!_sfx)_sfx=makeSfx(c,music.out());_sfx(name)};
 /* mini animazioni: una piccola scena dopo ogni capitolo */
 const MINI=[
  ['scrivere lettere','carta',`<svg viewBox="-1 6 200 100"><g class="keep"><rect x="8" y="16" width="44" height="58" rx="3" fill="#fff" stroke="#b8bfce"/><path d="M15 28h30M15 36h30M15 44h24M15 52h28" stroke="#dfe3ec" stroke-width="3" stroke-linecap="round"/><path d="M34 62 l5 5 l9 -11" stroke="#e0475b" stroke-width="3" fill="none" stroke-linecap="round"/></g>
@@ -817,7 +833,6 @@ function addMini(c,w){
   const m=MINI.find(([k])=>key.includes(k));if(!m||w.nextElementSibling?.classList.contains('mini'))return;
   const d=document.createElement('div');d.className='mini m-'+m[1];d.setAttribute('aria-hidden','true');d.innerHTML=m[2];
   w.after(d);requestAnimationFrame(()=>requestAnimationFrame(()=>{d.classList.add('on');SFX(m[1])}));
-  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
 }
 /* stelle cadenti ogni tanto, e una quando tocchi il cielo */
 function shootStar(x,y){
