@@ -443,7 +443,6 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 </style>
 <div class="end">
   <div class="btns">
-    <button class="btn" id="pdf">Salva in PDF</button>
     <button class="btn ghost" id="again">Rileggila dall’inizio</button>
   </div>
   <small>Natale 2026</small>
@@ -470,8 +469,8 @@ const toPaper=async()=>{document.querySelectorAll('.rev').forEach(e=>e.classList
   const t=document.title;document.title='Lettera per Lauretta';print();setTimeout(()=>document.title=t,1500)};
 /* Salva in PDF: crea un vero file PDF, stesso foglio e stessa scrittura della stampa */
 const loadJs=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
-$('pdf').addEventListener('click',async()=>{
-  const b=$('pdf'),lab=b.textContent;b.disabled=true;b.textContent='Preparo il PDF…';
+async function savePdf(b){
+  const lab=b.textContent;b.disabled=true;b.textContent='Preparo il PDF…';
   try{
     if(!window.jspdf)await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
     const buf=await(await fetch('DawningofaNewDay.ttf')).arrayBuffer();
@@ -496,7 +495,7 @@ $('pdf').addEventListener('click',async()=>{
     doc.save('Lettera per Lauretta.pdf');
   }catch(e){toPaper()}
   b.disabled=false;b.textContent=lab;
-});
+}
 
 /* comparsa paragrafi */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
@@ -514,7 +513,7 @@ function finale(){
      '<div class="pn p2"><i class="sf"></i></div>'+
      '<div class="pn p3"><i class="sf"></i><i class="bk"></i><span class="shade"></span></div>'+
    '</div></div></div><div class="zp"></div>'+
-   '<div class="fend" id="fend"><p class="hand">Buon Natale, Lauretta <span class="heart">❤</span></p><div class="row"><button class="btn" id="finAgain">Rivedi il finale</button><button class="btn ghost" id="finBack">Torna alla lettera</button></div></div>';
+   '<div class="fend" id="fend"><p class="hand">Buon Natale, Lauretta <span class="heart">❤</span></p><div class="row"><button class="btn" id="finPdf">Salva in PDF</button><button class="btn ghost" id="finAgain">Rivedi il finale</button><button class="btn ghost" id="finBack">Torna alla lettera</button></div></div>';
   document.body.appendChild(F);document.body.style.overflow='hidden';
   const $$=q=>F.querySelector(q),c=$$('canvas'),g=c.getContext('2d'),stage=$$('#stage'),tilt=$$('.tilt'),ltr=$$('#ltr');
   const p1=$$('.p1'),p3=$$('.p3'),flap=$$('.flap'),flapw=$$('.flapw'),seal=$$('.eseal'),sh=$$('.sh'),eps=[...F.querySelectorAll('.ep')];
@@ -524,7 +523,7 @@ function finale(){
   const craters=Array.from({length:16},()=>({a:Math.random()*Math.PI*.9+Math.PI*.05,d:Math.random()*.5+.05,r:Math.random()*.05+.015}));
   const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,eio=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,eo=t=>1-(1-t)**3,ei=t=>t*t*t;
   const close=()=>{alive=false;cancelAnimationFrame(raf);removeEventListener('resize',rs);F.remove();document.body.style.overflow=''};
-  $$('#finBack').onclick=close;$$('#finAgain').onclick=()=>{close();finale()};
+  $$('#finBack').onclick=close;$$('#finPdf').onclick=e=>savePdf(e.currentTarget);$$('#finAgain').onclick=()=>{close();finale()};
   const EZ='cubic-bezier(.65,0,.35,1)';
   // copia della parte di lettera che si sta guardando, ferma com'è
   const sheet=document.querySelector('.sheet'),SR=sheet.getBoundingClientRect();
