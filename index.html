@@ -84,7 +84,8 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 .rev.in{opacity:1;transform:none}
 .sign{margin-top:2em}.sign p{margin:0 0 .3em}
 .sign .name{font-size:clamp(40px,7vw,52px);line-height:1;margin-top:.3em}
-.heart{color:var(--red);display:inline-block;cursor:pointer}
+.heart{color:var(--red);display:inline-block;cursor:pointer;position:relative}
+.hapsw{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;z-index:6;cursor:pointer;border:0}
 .moment{margin:6px 0 34px;border:1px solid var(--line);border-radius:14px;padding:18px;background:#f8f9fc}
 .moment .lab{font-size:13px;color:var(--soft);margin:0 0 10px;font-style:italic}
 .btn{border:0;border-radius:999px;padding:11px 20px;min-height:44px;background:var(--night);color:#fff;font-size:16.5px}
@@ -472,8 +473,9 @@ const toPaper=async()=>{document.querySelectorAll('.rev').forEach(e=>e.classList
   const t=document.title;document.title='Lettera per Lauretta';print();setTimeout(()=>document.title=t,1500)};
 /* Salva in PDF: crea un vero file PDF, stesso foglio e stessa scrittura della stampa */
 const loadJs=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+function setLbl(b,t){let l=b.querySelector(':scope>.lbl');if(!l){l=document.createElement('span');l.className='lbl';[...b.childNodes].forEach(n=>{if(n.nodeType==3)n.remove()});b.prepend(l)}l.textContent=t}
 async function savePdf(b){
-  const lab=b.textContent;b.disabled=true;b.textContent='Preparo il PDF…';
+  const lab=(b.querySelector(':scope>.lbl')||b).textContent;b.disabled=true;setLbl(b,'Preparo il PDF…');
   try{
     if(!window.jspdf)await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
     const buf=await(await fetch('DawningofaNewDay.ttf')).arrayBuffer();
@@ -497,7 +499,7 @@ async function savePdf(b){
       const Q=30;y+=10;if(y+Q>297-16){doc.addPage();y=T}doc.addImage(qd,'PNG',(210-Q)/2,y,Q,Q)}catch(e){}
     doc.save('Lettera per Lauretta.pdf');
   }catch(e){toPaper()}
-  b.disabled=false;b.textContent=lab;
+  b.disabled=false;setLbl(b,lab);
 }
 
 /* comparsa paragrafi */
@@ -526,7 +528,7 @@ function finale(){
   const craters=Array.from({length:16},()=>({a:Math.random()*Math.PI*.9+Math.PI*.05,d:Math.random()*.5+.05,r:Math.random()*.05+.015}));
   const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,eio=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,eo=t=>1-(1-t)**3,ei=t=>t*t*t;
   const close=()=>{alive=false;cancelAnimationFrame(raf);removeEventListener('resize',rs);F.remove();document.body.style.overflow=''};
-  $$('#finBack').onclick=close;$$('#finPdf').onclick=e=>savePdf(e.currentTarget);$$('#finAgain').onclick=()=>{close();finale()};
+  HAP.arm();$$('#finBack').onclick=close;$$('#finPdf').onclick=e=>savePdf(e.currentTarget);$$('#finAgain').onclick=()=>{close();finale()};
   const EZ='cubic-bezier(.65,0,.35,1)';
   // copia della parte di lettera che si sta guardando, ferma com'è
   const sheet=document.querySelector('.sheet'),SR=sheet.getBoundingClientRect();
@@ -792,8 +794,17 @@ const HAP=(()=>{
     puzzle:[[1.8,[12]]],sogno:[[1.65,[8]]],battito:[[1,[14,140,9]],[1.9,[14,140,9]],[3,[10,140,7]]],
     worldOn:[[0,[12]]],page:[[0,[5]]],launch:[[0,[15]]],heart:[[0,[8]]],hit:[[0,[25]]],land:[[0,[18,90,10]]],
     fold:[[0,[6]]],flap:[[0,[10]]],seal:[[0,[16]]],takeoff:[[0,[10]]],star:[[0,[6,70,6]]],sign:[[0,[8]]],rain:[[0,[8,60,8,60,8]]]};
-  return name=>{if(!canV&&!iOS)return;(M[name.split(':')[0]]||[]).forEach(([t,pat])=>t?setTimeout(()=>buzz(pat),t*1000):buzz(pat))};
+  // su iPhone (iOS 26.5 in poi) la vibrazione arriva solo se il dito tocca davvero un interruttore:
+  // per questo sui punti che si toccano c'è un interruttore invisibile sopra, che dà il "tic" nativo
+  const TAP={open:1,reveal:1,sign:1,rain:1,page:1,worldOn:1,worldOff:1,launch:1};
+  const SEL='#openBtn,.chap.locked,#pick,#world,#launch,#closeLetter,#again,.sign .heart,#finPdf,#finAgain,#finBack,#go,#again2,#back,#skip,#mute';
+  const arm=()=>{if(!iOS)return;document.querySelectorAll(SEL).forEach(el=>{if(el.querySelector(':scope>.hapsw'))return;
+    if(getComputedStyle(el).position=='static')el.style.position='relative';
+    const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.className='hapsw';i.tabIndex=-1;i.setAttribute('aria-hidden','true');el.appendChild(i)})};
+  const f=name=>{if(!canV&&!iOS)return;const k=name.split(':')[0];(M[k]||[]).forEach(([t,pat])=>{if(iOS&&!canV&&TAP[k]&&!t)return;t?setTimeout(()=>buzz(pat),t*1000):buzz(pat)})};
+  f.arm=arm;return f;
 })();
+HAP.arm();
 const SFX=name=>{HAP(name);if(reduce)return;const c=music.ac();if(!c)return;if(!_sfx)_sfx=makeSfx(c,music.out());_sfx(name)};
 /* mini animazioni: una piccola scena dopo ogni capitolo */
 const MINI=[
@@ -859,10 +870,15 @@ chaps.forEach((c,i)=>{
   const go=()=>reveal(c,w);
   c.addEventListener('click',go);c.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}});
 });
+HAP.arm();
 function reveal(c,w){
   if(c.dataset.state=='typing'){c.dataset.skip=1;return}
   if(c.dataset.state)return;
   c.dataset.state='typing';c.classList.remove('locked');SFX('reveal');if(c.dataset.emo)music.toSecond();w.classList.add('open');c.removeAttribute('aria-label');
+  setTimeout(()=>typeIn(c,w),0);
+}
+function typeIn(c,w){
+  c.querySelectorAll(':scope>.hapsw').forEach(x=>x.remove());
   const targets=c.tagName=='P'?[c]:[...c.querySelectorAll('p')];
   const saved=targets.map(t=>t.innerHTML);
   targets.forEach(t=>{const tx=t.textContent;t.innerHTML='<span class="t"></span><span class="cur"></span><span class="r"></span>';t.querySelector('.r').textContent=tx;t._ch=Array.from(tx)});
@@ -897,7 +913,7 @@ const armBend=(()=>{
   return on=>{cancelAnimationFrame(raf);const t0=t,t1=on?1:0,st=performance.now();
     const step=n=>{const u=Math.min(1,(n-st)/1300);t=t0+(t1-t0)*ease(u);draw();if(u<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
 })();
-$('world').addEventListener('click',()=>{const on=$('car').classList.toggle('world');SFX(on?'worldOn':'worldOff');armBend(on);$('world').textContent=on?'Noi? Non ce ne siamo accorti':'Fuori finisce il mondo';$('cap').textContent=on?'Fuori finisce il mondo. Dentro, il film.':'Lista film: 3 pagine'});
+$('world').addEventListener('click',()=>{const on=$('car').classList.toggle('world');SFX(on?'worldOn':'worldOff');armBend(on);setLbl($('world'),on?'Noi? Non ce ne siamo accorti':'Fuori finisce il mondo');$('cap').textContent=on?'Fuori finisce il mondo. Dentro, il film.':'Lista film: 3 pagine'});
 
 /* giochino: porta il razzo sulla luna */
 $('launch').addEventListener('click',startFlight);
@@ -906,7 +922,7 @@ function startFlight(){
   fly.innerHTML='<canvas></canvas><div class="hud" id="hud"><span>Terra</span><div class="bar"><i id="pbar"></i></div><span>Luna</span><b id="hearts">❤ 0</b></div><button class="skip" id="skip">Chiudi</button>'+
   '<div class="ov show" id="intro"><div><p class="big hand">Destinazione: luna</p><p>Trascina il dito sullo schermo (o usa le frecce) per guidare il razzo.</p><p>Schiva gli asteroidi e raccogli i cuori.</p><div class="row"><button class="btn" id="go">Via!</button></div></div></div>'+
   '<div class="ov" id="ov"><div><p class="big hand">Allunaggio riuscito</p><div class="crew"><span>Comandante: Lauretta</span><span>Sedile passeggero: Giuseppe</span></div><p id="score"></p><p>Te l’avevo detto: puoi arrivare dove vuoi.</p><p>Io, intanto, il sedile passeggero me lo tengo stretto.</p><p style="opacity:.85;font-style:italic">Tanto, ormai, gli abitacoli sono il nostro posto.</p><div class="row"><button class="btn" id="again2">Rigioca</button><button class="btn ghost" id="back">Torna alla lettera</button></div></div></div>';
-  document.body.appendChild(fly);document.body.style.overflow='hidden';
+  document.body.appendChild(fly);document.body.style.overflow='hidden';HAP.arm();
   const c=fly.querySelector('canvas'),g=c.getContext('2d');
   let W,H,D,raf;
   const rs=()=>{D=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0)};rs();addEventListener('resize',rs);
