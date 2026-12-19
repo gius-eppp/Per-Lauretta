@@ -443,8 +443,7 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 </style>
 <div class="end">
   <div class="btns">
-    <button class="btn" id="print">Stampa la lettera</button>
-    <button class="btn ghost" id="pdf">Salva in PDF</button>
+    <button class="btn" id="pdf">Salva in PDF</button>
     <button class="btn ghost" id="again">Rileggila dall’inizio</button>
   </div>
   <small>Natale 2026</small>
@@ -469,7 +468,6 @@ $('again').addEventListener('click',()=>scrollTo({top:0}));
 const toPaper=async()=>{document.querySelectorAll('.rev').forEach(e=>e.classList.add('in'));
   try{await Promise.race([document.fonts.load('17.5pt "Dawning of a New Day"'),new Promise(r=>setTimeout(r,2500))])}catch(e){}
   const t=document.title;document.title='Lettera per Lauretta';print();setTimeout(()=>document.title=t,1500)};
-$('print').addEventListener('click',toPaper);
 /* Salva in PDF: crea un vero file PDF, stesso foglio e stessa scrittura della stampa */
 const loadJs=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
 $('pdf').addEventListener('click',async()=>{
@@ -492,6 +490,9 @@ $('pdf').addEventListener('click',async()=>{
       for(const line of doc.splitTextToSize(it.t,R-L)){if(y>B){doc.addPage();y=T}doc.text(line,L,y,opt);y+=LH}
       y+=GAP;
     }
+    // in fondo il QR per tornare alla lettera animata
+    try{const qb=await(await fetch('qr.png')).blob();const qd=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(qb)});
+      const Q=30;y+=10;if(y+Q>297-16){doc.addPage();y=T}doc.addImage(qd,'PNG',(210-Q)/2,y,Q,Q)}catch(e){}
     doc.save('Lettera per Lauretta.pdf');
   }catch(e){toPaper()}
   b.disabled=false;b.textContent=lab;
