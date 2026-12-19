@@ -695,16 +695,19 @@ const music=(()=>{
   }
   function toSecond(){
     if(!started||second)return;second=true;
-    B.currentTime=0;B.play().catch(()=>{});
-    if(!ctx){let v=0;const iv=setInterval(()=>{v=Math.min(1,v+.03);A.volume=Math.max(0,LV*Math.cos(v*Math.PI/2));B.volume=LV*Math.sin(v*Math.PI/2);if(v>=1){clearInterval(iv);A.pause()}},150);return}
-    const t=ctx.currentTime;
-    // 1) Ridere si “allontana”: i suoni acuti si spengono piano piano, poi il volume scende
-    lpA.frequency.cancelScheduledValues(t);lpA.frequency.setValueAtTime(20000,t);lpA.frequency.exponentialRampToValueAtTime(700,t+7);
-    gA.gain.cancelScheduledValues(t);gA.gain.setValueAtTime(gA.gain.value,t);gA.gain.setValueCurveAtTime(curve(LV,0,64,'out'),t+.5,8);
-    // 2) Pastello Bianco entra un attimo dopo, prima ovattato e poi sempre più nitido
-    lpB.frequency.setValueAtTime(900,t);lpB.frequency.exponentialRampToValueAtTime(20000,t+9);
-    gB.gain.setValueAtTime(0,t);gB.gain.setValueCurveAtTime(curve(0,LV,64,'in'),t+2,8);
-    setTimeout(()=>A.pause(),9500);
+    /* dissolvenza semplice: Pastello Bianco parte subito, Ridere sfuma in 3 secondi */
+    const D=3;let go=false;
+    const begin=()=>{if(go)return;go=true;
+      if(!ctx){B.volume=0;let v=0;const iv=setInterval(()=>{v=Math.min(1,v+.1/D);A.volume=LV*Math.cos(v*Math.PI/2);B.volume=LV*Math.sin(v*Math.PI/2);if(v>=1){clearInterval(iv);A.pause()}},100);return}
+      const t=ctx.currentTime;
+      gA.gain.cancelScheduledValues(t);gA.gain.setValueAtTime(gA.gain.value,t);gA.gain.setValueCurveAtTime(curve(gA.gain.value||LV,0,64,'out'),t+.02,D);
+      gB.gain.cancelScheduledValues(t);gB.gain.setValueAtTime(0,t);gB.gain.setValueCurveAtTime(curve(0,LV,64,'in'),t+.02,D);
+      setTimeout(()=>A.pause(),D*1000+300);
+    };
+    B.currentTime=0;
+    if(ctx)gB.gain.setValueAtTime(0,ctx.currentTime);
+    B.addEventListener('playing',begin,{once:true});setTimeout(begin,700);
+    B.play().catch(()=>begin());
   }
   function setMute(m){muted=m;btn.setAttribute('aria-pressed',m);btn.setAttribute('aria-label',m?'Rimetti la musica':'Togli la musica');
     if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(m?0:1,t+.4)}else{A.muted=B.muted=m}}
