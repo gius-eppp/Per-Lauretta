@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dawning+of+a+New+Day&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--night:#0f1a33;--night2:#1b2a52;--paper:#fff;--ink:#1c2236;--soft:#5b6275;--red:#e0475b;--glow:#ffd27a;--line:#e7e9ef}
 *{box-sizing:border-box;min-width:0}
@@ -411,18 +411,29 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 .end .btn.ghost{background:transparent;color:#fff;border-color:#fff}
 .end small{display:block;margin-top:18px;opacity:.7}
 @media print{
-  @page{size:A4;margin:20mm 22mm}
-  body{background:#fff}
-  #snow,.cover,.moment,.end{display:none!important}
-  main{padding:0;max-width:none}
-  .sheet{box-shadow:none;padding:0;animation:none;font-size:12pt;line-height:1.6}
+  /* stampa / PDF: foglio bianco A4, scritto a mano, come una lettera vera */
+  @page{size:A4;margin:52mm 37mm 28mm 37mm}
+  html,body{background:#fff!important}
+  body>*:not(main){display:none!important}
+  main{padding:0!important;margin:0!important;max-width:none!important}
+  main>*:not(.sheet){display:none!important}
+  .sheet{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;animation:none!important;
+    font:17.5pt/7.8mm "Dawning of a New Day",cursive!important;color:#000!important;-webkit-text-stroke:.25px #000;word-spacing:.08em}
+  .sheet>*:not(h2):not(p):not(.chapwrap):not(.sign){display:none!important}
+  .mini,.moment,.tap,.cur,.heart,.progress,.chapwrap>*:not(.chap){display:none!important}
+  .sheet h2,.sheet p,.sign p,.sign .name{font:inherit!important;color:inherit!important;margin:0 0 3mm!important;padding:0!important;letter-spacing:0!important;text-align:left}
+  .chapwrap,.chap{margin:0!important;padding:0!important;border-radius:0!important}
+  .chap,.chap.locked{filter:none!important}.chap .r{color:inherit!important}
   .rev{opacity:1!important;transform:none!important}
-  .sheet p{break-inside:avoid-page}
+  .sign{margin-top:9mm!important}
+  .sign .name{text-align:right!important;margin-top:12mm!important;padding-right:2mm!important}
+  p{orphans:2;widows:2}
 }
 </style>
 <div class="end">
   <div class="btns">
     <button class="btn" id="print">Stampa la lettera</button>
+    <button class="btn ghost" id="pdf">Salva in PDF</button>
     <button class="btn ghost" id="again">Rileggila dall’inizio</button>
   </div>
   <small>Natale 2026</small>
@@ -444,7 +455,10 @@ size();addEventListener('resize',size);if(!reduce)snow();
 const cover=$('cover'),letter=$('letter');
 $('openBtn').addEventListener('click',()=>{music.start();cover.classList.add('opening');setTimeout(()=>{cover.classList.add('hide');letter.classList.remove('hide');scrollTo(0,0)},reduce?0:700)});
 $('again').addEventListener('click',()=>scrollTo({top:0}));
-$('print').addEventListener('click',()=>{document.querySelectorAll('.rev').forEach(e=>e.classList.add('in'));print()});
+const toPaper=async()=>{document.querySelectorAll('.rev').forEach(e=>e.classList.add('in'));
+  try{await Promise.race([document.fonts.load('17.5pt "Dawning of a New Day"'),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  const t=document.title;document.title='Lettera per Lauretta';print();setTimeout(()=>document.title=t,1500)};
+$('print').addEventListener('click',toPaper);$('pdf').addEventListener('click',toPaper);
 
 /* comparsa paragrafi */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
