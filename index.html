@@ -363,8 +363,14 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 <style>
 .closewrap{text-align:center;margin:26px 0 4px}
 .closewrap .btn{background:var(--red);color:#fff;font-size:16px;padding:13px 26px;box-shadow:0 10px 26px #e0475b55;animation:rise .8s ease both}
-#fin{position:fixed;inset:0;z-index:80;background:radial-gradient(120% 80% at 50% 0%,#1b2a52,#060b1d 70%);overflow:hidden;opacity:0;transition:opacity .8s ease}
-#fin.on{opacity:1}
+#fin{position:fixed;inset:0;z-index:80;overflow:hidden}
+#fin .fb0{position:absolute;inset:0;background:var(--night)}
+#fin .fb1{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,#1b2a52,#060b1d 70%);opacity:0}
+#fin canvas{opacity:0}
+.zp{position:absolute;left:0;transform-origin:0 0;will-change:transform,clip-path;z-index:4}
+.frz *,.frz *::before,.frz *::after{animation-delay:-30s!important;transition:none!important}
+.ltr .pn>i.sf{padding:0;background:var(--paper)}
+.sc{position:absolute;left:0;top:0;transform-origin:0 0}
 #fin canvas{position:absolute;inset:0;width:100%;height:100%}
 .tilt{position:absolute;inset:0;transform:perspective(1100px) rotateX(16deg);transform-origin:50% 55%}
 .stage{--w:min(300px,72vw);position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*.64);margin:calc(var(--w)*-.32) 0 0 calc(var(--w)*-.5)}
@@ -380,14 +386,12 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 .eseal{position:absolute;left:50%;top:60%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f06a7c,#c9354a);color:#fff;display:flex;align-items:center;justify-content:center;font:600 22px/1 Lora,Georgia,serif;z-index:6;transform:scale(0);box-shadow:0 3px 10px #0006}
 .ltr{position:absolute;left:7%;width:86%;height:calc(var(--w)*1.05);top:calc(var(--w)*-.205);z-index:2;perspective:2400px}
 .ltr .pn{position:absolute;left:0;right:0;height:33.34%;transform-style:preserve-3d}
-.ltr .pn i{position:absolute;inset:0;backface-visibility:hidden;background:#fff;padding:10px 14px;overflow:hidden}
-.ltr .pn i.bk{background:#f6f7fa;transform:rotateX(180deg);box-shadow:inset 0 0 0 1px #e6e9f0}
-.ltr .p1{top:0;transform-origin:50% 100%}.ltr .p1 i:first-child{border-radius:4px 4px 0 0}
+.ltr .pn>i{font-style:normal;position:absolute;inset:0;backface-visibility:hidden;background:#fff;padding:10px 14px;overflow:hidden}
+.ltr .pn>i.bk{background:#f6f7fa;transform:rotateX(180deg);box-shadow:inset 0 0 0 1px #e6e9f0}
+.ltr .p1{top:0;transform-origin:50% 100%}.ltr .p1>i:first-child{border-radius:4px 4px 0 0}
 .ltr .p2{top:33.33%}
-.ltr .p3{top:66.66%;transform-origin:50% 0}.ltr .p3 i:first-child{border-radius:0 0 4px 4px}
+.ltr .p3{top:66.66%;transform-origin:50% 0}.ltr .p3>i:first-child{border-radius:0 0 4px 4px}
 .ltr .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;backface-visibility:hidden}
-.ltr b{display:block;font:700 24px/1 Caveat,cursive;color:var(--ink);margin:2px 0 8px}
-.ltr u{display:block;height:5px;border-radius:3px;background:#dfe3ec;margin:8px 0;text-decoration:none}
 .ltr .sh{position:absolute;inset:-6px;box-shadow:0 18px 40px #0006;border-radius:6px;pointer-events:none}
 .fplane{position:absolute;left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;opacity:0;pointer-events:none;will-change:transform}
 .fend{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 20px;opacity:0;transition:opacity 1.4s}
@@ -451,13 +455,13 @@ $('closeLetter').addEventListener('click',finale);
 function finale(){
   const lines=n=>'<u></u>'.repeat(n);
   const F=document.createElement('div');F.id='fin';
-  F.innerHTML='<canvas></canvas><div class="tilt"><div class="stage" id="stage">'+
+  F.innerHTML='<div class="fb0"></div><div class="fb1"></div><canvas></canvas><div class="tilt" style="transform:perspective(1100px) rotateX(0deg)"><div class="stage" id="stage">'+
    '<div class="ep eback"></div><div class="ep flapw"><div class="flap"><i class="out"></i><i class="in"></i></div></div><div class="ep efront"></div><div class="eseal">G</div>'+
-   '<div class="ltr" id="ltr"><div class="sh"></div>'+
-     '<div class="pn p1"><i><b>Lauretta,</b>'+lines(4)+'</i><i class="bk"></i><span class="shade"></span></div>'+
-     '<div class="pn p2"><i>'+lines(6)+'</i></div>'+
-     '<div class="pn p3"><i>'+lines(5)+'</i><i class="bk"></i><span class="shade"></span></div>'+
-   '</div></div></div>'+
+   '<div class="ltr" id="ltr" style="opacity:0"><div class="sh" style="opacity:0"></div>'+
+     '<div class="pn p1"><i class="sf"></i><i class="bk"></i><span class="shade"></span></div>'+
+     '<div class="pn p2"><i class="sf"></i></div>'+
+     '<div class="pn p3"><i class="sf"></i><i class="bk"></i><span class="shade"></span></div>'+
+   '</div></div></div><div class="zp"></div>'+
    '<div class="fend" id="fend"><p class="hand">Buon Natale, Lauretta <span class="heart">❤</span></p><div class="row"><button class="btn" id="finAgain">Rivedi il finale</button><button class="btn ghost" id="finBack">Torna alla lettera</button></div></div>';
   document.body.appendChild(F);document.body.style.overflow='hidden';
   const $$=q=>F.querySelector(q),c=$$('canvas'),g=c.getContext('2d'),stage=$$('#stage'),tilt=$$('.tilt'),ltr=$$('#ltr');
@@ -470,6 +474,27 @@ function finale(){
   const close=()=>{alive=false;cancelAnimationFrame(raf);removeEventListener('resize',rs);F.remove();document.body.style.overflow=''};
   $$('#finBack').onclick=close;$$('#finAgain').onclick=()=>{close();finale()};
   const EZ='cubic-bezier(.65,0,.35,1)';
+  // copia della parte di lettera che si sta guardando, ferma com'è
+  const sheet=document.querySelector('.sheet'),SR=sheet.getBoundingClientRect();
+  let RG=[-80,innerHeight+80];
+  function snap(oy=0){
+    const k=sheet.cloneNode(true),oc=[...sheet.children],cc=[...k.children];
+    const pos=(o,e)=>{const r=o.getBoundingClientRect();if(r.bottom<RG[0]||r.top>RG[1]||!r.height){e.remove();return}
+      if(o.classList.contains('chapwrap')){e.style.cssText+=';position:static;transform:none;filter:none;margin:0;height:0;max-height:none';const a=[...o.children],b=[...e.children];a.forEach((x,j)=>pos(x,b[j]));return}
+      e.style.cssText+=`;position:absolute;margin:0;box-sizing:border-box;left:${r.left-SR.left}px;top:${r.top-SR.top}px;width:${r.width}px;height:${r.height}px;max-height:none;transition:none`};oc.forEach((o,i)=>pos(o,cc[i]));
+    k.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+    k.classList.add('frz');
+    k.style.cssText+=`;position:absolute;left:${SR.left}px;top:${SR.top+oy}px;width:${SR.width}px;height:${SR.height}px;box-sizing:border-box;margin:0;animation:none;transition:none`;
+    return k;
+  }
+  // il riquadro della pagina che diventa il foglio: stesse proporzioni del foglio sulla luna
+  function crop(L){
+    const a=L.height/L.width,x0=Math.max(0,SR.left),x1=Math.min(innerWidth,SR.right);
+    let w=x1-x0,h=w*a;if(h>SR.height){h=SR.height;w=h/a}
+    const x=x0+((x1-x0)-w)/2;let y=innerHeight/2-h/2;
+    y=Math.min(y,SR.bottom-h);y=Math.max(y,SR.top);
+    return{x,y,w,h};
+  }
   const A=(el,kf,o={})=>el.animate(kf,{fill:'forwards',easing:EZ,...o}).finished;
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
@@ -540,13 +565,31 @@ function finale(){
   }
   raf=requestAnimationFrame(draw);
   (async()=>{
-    requestAnimationFrame(()=>F.classList.add('on'));
     const w=stage.getBoundingClientRect().width;T={x:W*.78,y:H*.14};
-    if(reduce){tilt.style.display='none';glowStart=performance.now()-glowDur;return}
-    await wait(450);
-    // 1) la lettera aperta, sospesa sopra la luna
-    await A(ltr,[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'translateY(0)'}],{duration:800,easing:'cubic-bezier(.2,.8,.2,1)'});
-    await wait(250);
+    const fb1=$$('.fb1');
+    if(reduce){F.querySelector('.zp').remove();fb1.style.opacity=1;c.style.opacity=1;tilt.style.display='none';glowStart=performance.now()-glowDur;return}
+    // 1) la pagina vera della lettera si allontana e diventa il foglio sopra la luna
+    const zp=$$('.zp'),L=ltr.getBoundingClientRect(),C=crop(L);
+    const s=L.width/C.w;RG=[Math.min(-80,C.y-80),Math.max(innerHeight+80,C.y+C.h+80)];
+    const HH=innerHeight;zp.style.cssText=`top:${-HH}px;width:${innerWidth}px;height:${3*HH}px`;
+    zp.appendChild(snap(HH));
+    // il resto della pagina visibile (bottone, link) resta un attimo e svanisce
+    const zx=document.createElement('div');zx.className='frz';zx.style.cssText='position:absolute;inset:0';const zpairs=[];
+    [...letter.children].forEach(o=>{if(o===sheet)return;const r=o.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>innerHeight)return;
+      const e=o.cloneNode(true);e.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));e.removeAttribute('id');
+      e.style.cssText+=`;position:absolute;margin:0;box-sizing:border-box;left:${r.left}px;top:${r.top+HH}px;width:${r.width}px;height:${r.height}px;animation:none;transition:none`;zx.appendChild(e);zpairs.push([o,e,r.top+HH])});
+    zp.appendChild(zx);
+    zpairs.forEach(([o,e,t])=>{const a=o.firstElementChild,b=e.firstElementChild;if(a&&b){const d=a.getBoundingClientRect().top-b.getBoundingClientRect().top;if(Math.abs(d)>.5)e.style.top=(t+d)+'px'}});A(zx,[{opacity:1},{opacity:0}],{duration:380,easing:'ease-out'});
+    F.querySelectorAll('.sf').forEach((el,k)=>{const d=document.createElement('div');d.className='sc';d.style.width=innerWidth+'px';d.style.height=innerHeight+'px';
+      d.style.transform=`scale(${s}) translate(${-C.x}px,${-(C.y+k*C.h/3)}px)`;d.appendChild(snap());el.appendChild(d)});
+    const DZ=1300;
+    A(fb1,[{opacity:0},{opacity:1}],{duration:1000,delay:250,easing:'ease'});
+    A(c,[{opacity:0},{opacity:1}],{duration:1000,delay:400,easing:'ease'});
+    await A(zp,[{transform:'translate(0px,0px) scale(1)',clipPath:`inset(${HH}px 0px ${HH}px 0px round 0px)`},
+      {transform:`translate(${L.left-C.x*s}px,${L.top+HH-(C.y+HH)*s}px) scale(${s})`,clipPath:`inset(${C.y+HH}px ${innerWidth-C.x-C.w}px ${2*HH-C.y-C.h}px ${C.x}px round ${4/s}px)`}],{duration:DZ,easing:'cubic-bezier(.6,0,.2,1)'});
+    ltr.style.opacity=1;zp.remove();
+    A(tilt,[{transform:'perspective(1100px) rotateX(0deg)'},{transform:'perspective(1100px) rotateX(16deg)'}],{duration:1600,easing:'cubic-bezier(.45,0,.3,1)'});
+    await wait(200);
     // 2) si piega in tre
     const shd=el=>A(el.querySelector('.shade'),[{opacity:0},{opacity:.16},{opacity:0}],{duration:700});
     A(sh,[{opacity:1},{opacity:0}],{duration:400});
