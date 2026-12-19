@@ -126,10 +126,10 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
   .car .met{opacity:0}
   .car.world .met{opacity:1;animation:metfall 1.6s linear infinite;animation-delay:var(--d)}
   .car .him,.car .her,.car .arm{transform-box:view-box;transition:transform 1.3s cubic-bezier(.45,0,.25,1)}
-  .car .him{transform-origin:100px 220px}.car .her{transform-origin:225px 220px}.car .arm{transform-origin:150px 180px}
+  .car .him{transform-origin:100px 220px}.car .her,.car .arm{transform-origin:225px 220px}
   .car.world .him{transform:translate(6px,0) rotate(5deg)}
   .car.world .her{transform:translate(-8px,2px) rotate(-7deg)}
-  .car.world .arm{transform:translate(-6px,-3px) rotate(-3deg)}
+  .car.world .arm{transform:translate(-8px,2px) rotate(-7deg)}
   .car.world .sky1{stop-color:#4a1020}.car.world .sky2{stop-color:#1a0a1c}
   .car stop{transition:stop-color 1.2s}
   @keyframes metfall{from{transform:translate(0,-30px)}to{transform:translate(-110px,110px)}}
