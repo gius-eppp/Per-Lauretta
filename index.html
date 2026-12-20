@@ -85,7 +85,8 @@ main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 14px
 .sign{margin-top:2em}.sign p{margin:0 0 .3em}
 .sign .name{font-size:clamp(40px,7vw,52px);line-height:1;margin-top:.3em}
 .heart{color:var(--red);display:inline-block;cursor:pointer;position:relative}
-.hapsw{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;z-index:6;cursor:pointer;border:0}
+.hapsw{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;z-index:6;cursor:pointer;border:0;touch-action:manipulation}
+.chap>.hapsw{inset:auto;left:50%;top:50%;width:210px;height:54px;transform:translate(-50%,-50%);border-radius:999px}
 .moment{margin:6px 0 34px;border:1px solid var(--line);border-radius:14px;padding:18px;background:#f8f9fc}
 .moment .lab{font-size:13px;color:var(--soft);margin:0 0 10px;font-style:italic}
 .btn{border:0;border-radius:999px;padding:11px 20px;min-height:44px;background:var(--night);color:#fff;font-size:16.5px}
